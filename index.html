@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membuat CV</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap');
+        
+        :root {
+            --sea-blue: #0066cc;
+            --light-blue: #e6f0ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e6f0ff, #b3d9ff);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .page {
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        #page1 {
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.2);
+            max-width: 600px;
+            margin: 40px auto;
+        }
+        
+        #page1 h1 {
+            font-size: 2.8rem;
+            color: var(--sea-blue);
+            margin-bottom: 20px;
+        }
+        
+        #page1 input {
+            width: 80%;
+            padding: 15px;
+            font-size: 1.5rem;
+            border: 3px solid var(--sea-blue);
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .btn {
+            background: var(--sea-blue);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #0052a3;
+            transform: scale(1.05);
+        }
+        
+        #page2 {
+            display: none;
+        }
+        
+        .header {
+            background: var(--sea-blue);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .container {
+            display: flex;
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        
+        .form-panel {
+            flex: 1;
+            min-width: 380px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+            max-height: 85vh;
+        }
+        
+        .preview-panel {
+            flex: 1;
+            min-width: 380px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .preview {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px 50px;
+            border: 2px solid #0066cc;
+            box-shadow: 0 0 20px rgba(0, 102, 204, 0.3);
+            font-size: 14px;
+            line-height: 1.5;
+            position: relative;
+        }
+        
+        .preview h1 {
+            text-align: center;
+            font-size: 28px;
+            color: #0066cc;
+            margin-bottom: 5px;
+        }
+        
+        .preview h2 {
+            text-align: center;
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .preview .name {
+            font-size: 26px;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0;
+            color: #0066cc;
+        }
+        
+        .preview .contacts {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+        
+        .preview hr {
+            border: none;
+            border-top: 3px solid #0066cc;
+            margin: 25px 0;
+        }
+        
+        .preview h3 {
+            color: #0066cc;
+            font-size: 18px;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .preview .section {
+            margin-bottom: 25px;
+        }
+        
+        .preview .entry {
+            margin-bottom: 18px;
+        }
+        
+        .preview .right {
+            float: right;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        .preview ul {
+            padding-left: 20px;
+        }
+        
+        .preview .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--sea-blue);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+        
+        .entry {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid var(--sea-blue);
+            position: relative;
+        }
+        
+        .entry button.remove {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4444;
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .add-btn {
+            background: #00cc66;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .download-section {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 15px;
+            color: #0066cc;
+            font-weight: bold;
+            margin-top: auto;
+        }
+        
+        .lang-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HALAMAN 1 -->
+    <div id="page1" class="page">
+        <h1>Selamat Datang di CV Builder</h1>
+        <p style="font-size: 1.4rem; margin: 20px 0;">Masukkan nama kamu untuk memulai</p>
+        <input type="text" id="initial-name" placeholder="NAMA KAMU" maxlength="50">
+        <br><br>
+        <button class="btn" onclick="submitName()">Submit &amp; Lanjut ke Halaman CV</button>
+        <div class="footer">Made with Komodo Mojokerto 🐊</div>
+    </div>
+
+    <!-- HALAMAN 2 -->
+    <div id="page2" class="page">
+        <div class="header">
+            <h1>Welcome <span id="welcome-name" style="font-size: 2.8rem;">NAMA KAMU</span></h1>
+            <div class="lang-toggle">
+                <button onclick="togglePreviewLang()" style="background:none;border:none;cursor:pointer;font-weight:bold;color:#0066cc;">ID / EN Preview</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- FORM PANEL -->
+            <div class="form-panel">
+                <h2 style="color:#0066cc; margin-bottom:20px; border-bottom:3px solid #0066cc; padding-bottom:10px;">Isi Data CV Kamu</h2>
+                
+                <!-- INFO DASAR -->
+                <div class="form-group">
+                    <label>Jurusan Kamu</label>
+                    <input type="text" id="jurusan" placeholder="JURUSAN KAMU" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label>Nama Kamu</label>
+                    <input type="text" id="nama" placeholder="NAMA KAMU" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="text" id="email" placeholder="EMAIL KAMU" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label>Nomor Telepon</label>
+                    <input type="text" id="phone" placeholder="NOMOR TELEPON KAMU" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label>Website</label>
+                    <input type="text" id="web" placeholder="WEBSITE KAMU" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label>Profile Summary</label>
+                    <textarea id="profile" rows="4" placeholder="PROFILE KAMU" oninput="updatePreview()"></textarea>
+                </div>
+
+                <!-- EDUCATION -->
+                <h3 style="color:#0066cc; margin:25px 0 10px;">Pendidikan <span style="font-size:12px">(max 5)</span></h3>
+                <div id="education-container"></div>
+                <button class="add-btn" onclick="addEducation()">+ Tambah Pendidikan</button>
+
+                <!-- CERTIFICATION -->
+                <h3 style="color:#0066cc; margin:25px 0 10px;">Sertifikasi &amp; Training <span style="font-size:12px">(max 5)</span></h3>
+                <div id="cert-container"></div>
+                <button class="add-btn" onclick="addCertification()">+ Tambah Sertifikasi</button>
+
+                <!-- EXPERIENCE -->
+                <h3 style="color:#0066cc; margin:25px 0 10px;">Pengalaman Kerja <span style="font-size:12px">(max 5)</span></h3>
+                <div id="experience-container"></div>
+                <button class="add-btn" onclick="addExperience()">+ Tambah Pengalaman Kerja</button>
+
+                <!-- PROJECT -->
+                <h3 style="color:#0066cc; margin:25px 0 10px;">Project <span style="font-size:12px">(max 5)</span></h3>
+                <div id="project-container"></div>
+                <button class="add-btn" onclick="addProject()">+ Tambah Project</button>
+
+                <!-- ORGANIZATION -->
+                <h3 style="color:#0066cc; margin:25px 0 10px;">Pengalaman Organisasi <span style="font-size:12px">(max 5)</span></h3>
+                <div id="org-container"></div>
+                <button class="add-btn" onclick="addOrganization()">+ Tambah Organisasi</button>
+
+                <!-- SOFT SKILLS -->
+                <h3 style="color:#0066cc; margin:25px 0 10px;">Soft Skill <span style="font-size:12px">(max 6)</span></h3>
+                <div id="soft-container"></div>
+                <button class="add-btn" onclick="addSoftSkill()">+ Tambah Soft Skill</button>
+
+                <!-- HARD SKILLS -->
+                <h3 style="color:#0066cc; margin:25px 0 10px;">Hard Skill <span style="font-size:12px">(max 9)</span></h3>
+                <div id="hard-container"></div>
+                <button class="add-btn" onclick="addHardSkill()">+ Tambah Hard Skill</button>
+
+                <!-- LANGUAGES -->
+                <h3 style="color:#0066cc; margin:25px 0 10px;">Bahasa <span style="font-size:12px">(max 3)</span></h3>
+                <div id="lang-container"></div>
+                <button class="add-btn" onclick="addLanguage()">+ Tambah Bahasa</button>
+            </div>
+
+            <!-- PREVIEW PANEL -->
+            <div class="preview-panel">
+                <h2 style="text-align:center; color:#0066cc;">Preview CV (Live)</h2>
+                <div id="cv-preview" class="preview">
+                    <!-- JS akan isi -->
+                </div>
+            </div>
+        </div>
+
+        <!-- DOWNLOAD -->
+        <div class="download-section">
+            <button class="btn" onclick="downloadCV('id')" style="margin:10px; font-size:1.4rem; padding:18px 50px;">
+                📥 Download CV Indonesia (.doc)
+            </button>
+            <button class="btn" onclick="downloadCV('en')" style="margin:10px; font-size:1.4rem; padding:18px 50px;">
+                📥 Download CV English (.doc)
+            </button>
+            <p style="margin-top:15px; font-size:0.9rem; color:#666;">
+                File akan terbuka sempurna di Microsoft Word, Tenang saja ya.
+            </p>
+        </div>
+
+        <div class="footer">Made with Komodo Mojokerto 🐊</div>
+    </div>
+
+    <script>
+        let previewLang = 'id';
+        let eduCount = 0, certCount = 0, expCount = 0, projCount = 0, orgCount = 0;
+        let softCount = 0, hardCount = 0, langCount = 0;
+
+        const MAX_EDU = 5, MAX_CERT = 5, MAX_EXP = 5, MAX_PROJ = 5, MAX_ORG = 5;
+        const MAX_SOFT = 6, MAX_HARD = 9, MAX_LANG = 3;
+
+        function submitName() {
+            let name = document.getElementById('initial-name').value.trim();
+            if (!name) name = "NAMA KAMU";
+            
+            document.getElementById('welcome-name').textContent = name;
+            document.getElementById('nama').value = name;
+            
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'block';
+            
+            // Tambah 1 education kosong otomatis
+            addEducation();
+            updatePreview();
+        }
+
+        function togglePreviewLang() {
+            previewLang = previewLang === 'id' ? 'en' : 'id';
+            updatePreview();
+        }
+
+        // ==================== ADD FUNCTIONS ====================
+        function addEducation() {
+            if (eduCount >= MAX_EDU) return alert("Maksimal 5 pendidikan!");
+            eduCount++;
+            
+            const container = document.getElementById('education-container');
+            const div = document.createElement('div');
+            div.className = 'entry';
+            div.innerHTML = `
+                <input type="text" class="edu-school" placeholder="Nama Sekolah" oninput="updatePreview()">
+                <input type="text" class="edu-date" placeholder="Tanggal (contoh: 2020-2024)" oninput="updatePreview()">
+                <input type="text" class="edu-major" placeholder="Major / Jurusan" oninput="updatePreview()">
+                <textarea class="edu-akt" rows="2" placeholder="Aktivitas Sekolah" oninput="updatePreview()"></textarea>
+                <button class="remove" onclick="this.parentElement.remove(); eduCount--; updatePreview()">×</button>
+            `;
+            container.appendChild(div);
+            updatePreview();
+        }
+
+        function addCertification() {
+            if (certCount >= MAX_CERT) return alert("Maksimal 5 sertifikasi!");
+            certCount++;
+            const container = document.getElementById('cert-container');
+            const div = document.createElement('div');
+            div.className = 'entry';
+            div.innerHTML = `
+                <input type="text" class="cert-name" placeholder="Nama Sertifikasi" oninput="updatePreview()">
+                <button class="remove" onclick="this.parentElement.remove(); certCount--; updatePreview()">×</button>
+            `;
+            container.appendChild(div);
+            updatePreview();
+        }
+
+        function addExperience() {
+            if (expCount >= MAX_EXP) return alert("Maksimal 5 pengalaman kerja!");
+            expCount++;
+            const container = document.getElementById('experience-container');
+            const div = document.createElement('div');
+            div.className = 'entry';
+            div.innerHTML = `
+                <input type="text" class="exp-company" placeholder="Nama Perusahaan" oninput="updatePreview()">
+                <input type="text" class="exp-date" placeholder="Lama Kerja" oninput="updatePreview()">
+                <input type="text" class="exp-position" placeholder="Posisi" oninput="updatePreview()">
+                <textarea class="exp-akt" rows="2" placeholder="Aktivitas Kerja" oninput="updatePreview()"></textarea>
+                <button class="remove" onclick="this.parentElement.remove(); expCount--; updatePreview()">×</button>
+            `;
+            container.appendChild(div);
+            updatePreview();
+        }
+
+        function addProject() {
+            if (projCount >= MAX_PROJ) return alert("Maksimal 5 project!");
+            projCount++;
+            const container = document.getElementById('project-container');
+            const div = document.createElement('div');
+            div.className = 'entry';
+            div.innerHTML = `
+                <input type="text" class="proj-name" placeholder="Nama Project" oninput="updatePreview()">
+                <input type="text" class="proj-date" placeholder="Lama Project" oninput="updatePreview()">
+                <input type="text" class="proj-position" placeholder="Posisi" oninput="updatePreview()">
+                <textarea class="proj-akt" rows="2" placeholder="Aktivitas Project" oninput="updatePreview()"></textarea>
+                <button class="remove" onclick="this.parentElement.remove(); projCount--; updatePreview()">×</button>
+            `;
+            container.appendChild(div);
+            updatePreview();
+        }
+
+        function addOrganization() {
+            if (orgCount >= MAX_ORG) return alert("Maksimal 5 organisasi!");
+            orgCount++;
+            const container = document.getElementById('org-container');
+            const div = document.createElement('div');
+            div.className = 'entry';
+            div.innerHTML = `
+                <input type="text" class="org-name" placeholder="Nama Organisasi" oninput="updatePreview()">
+                <input type="text" class="org-date" placeholder="Lama Organisasi" oninput="updatePreview()">
+                <input type="text" class="org-position" placeholder="Divisi / Posisi" oninput="updatePreview()">
+                <textarea class="org-akt" rows="2" placeholder="Aktivitas Organisasi" oninput="updatePreview()"></textarea>
+                <button class="remove" onclick="this.parentElement.remove(); orgCount--; updatePreview()">×</button>
+            `;
+            container.appendChild(div);
+            updatePreview();
+        }
+
+        function addSoftSkill() {
+            if (softCount >= MAX_SOFT) return alert("Maksimal 6 soft skill!");
+            softCount++;
+            const container = document.getElementById('soft-container');
+            const div = document.createElement('div');
+            div.className = 'entry';
+            div.innerHTML = `
+                <input type="text" class="soft-skill" placeholder="Soft Skill" oninput="updatePreview()">
+                <button class="remove" onclick="this.parentElement.remove(); softCount--; updatePreview()">×</button>
+            `;
+            container.appendChild(div);
+            updatePreview();
+        }
+
+        function addHardSkill() {
+            if (hardCount >= MAX_HARD) return alert("Maksimal 9 hard skill!");
+            hardCount++;
+            const container = document.getElementById('hard-container');
+            const div = document.createElement('div');
+            div.className = 'entry';
+            div.innerHTML = `
+                <input type="text" class="hard-skill" placeholder="Hard Skill" oninput="updatePreview()">
+                <button class="remove" onclick="this.parentElement.remove(); hardCount--; updatePreview()">×</button>
+            `;
+            container.appendChild(div);
+            updatePreview();
+        }
+
+        function addLanguage() {
+            if (langCount >= MAX_LANG) return alert("Maksimal 3 bahasa!");
+            langCount++;
+            const container = document.getElementById('lang-container');
+            const div = document.createElement('div');
+            div.className = 'entry';
+            div.innerHTML = `
+                <input type="text" class="lang-name" placeholder="Bahasa" oninput="updatePreview()">
+                <button class="remove" onclick="this.parentElement.remove(); langCount--; updatePreview()">×</button>
+            `;
+            container.appendChild(div);
+            updatePreview();
+        }
+
+        // ==================== UPDATE PREVIEW ====================
+        function updatePreview() {
+            const preview = document.getElementById('cv-preview');
+            
+            let name = document.getElementById('nama').value || "NAMA KAMU";
+            let jurusan = document.getElementById('jurusan').value || "JURUSAN KAMU";
+            let email = document.getElementById('email').value || "EMAIL KAMU";
+            let phone = document.getElementById('phone').value || "NOMOR TELEPON KAMU";
+            let web = document.getElementById('web').value || "WEBSITE KAMU";
+            let profile = document.getElementById('profile').value || "PROFILE KAMU";
+            
+            // EDUCATION
+            let eduHTML = '';
+            document.querySelectorAll('#education-container .entry').forEach(entry => {
+                const school = entry.querySelector('.edu-school').value || '';
+                if (!school) return;
+                const date = entry.querySelector('.edu-date').value || '';
+                const major = entry.querySelector('.edu-major').value || '';
+                const akt = entry.querySelector('.edu-akt').value || '';
+                eduHTML += `
+                    <div class="entry">
+                        <strong>${school}</strong> <span class="right">${date}</span><br>
+                        Major: ${major}<br>
+                        ${akt ? `<p>${akt.replace(/\n/g, '<br>')}</p>` : ''}
+                    </div>`;
+            });
+            
+            // CERT
+            let certHTML = '<ul>';
+            document.querySelectorAll('#cert-container .entry input').forEach(inp => {
+                if (inp.value) certHTML += `<li>${inp.value}</li>`;
+            });
+            certHTML += '</ul>';
+            
+            // EXPERIENCE
+            let expHTML = '';
+            document.querySelectorAll('#experience-container .entry').forEach(entry => {
+                const company = entry.querySelector('.exp-company').value || '';
+                if (!company) return;
+                const date = entry.querySelector('.exp-date').value || '';
+                const pos = entry.querySelector('.exp-position').value || '';
+                const akt = entry.querySelector('.exp-akt').value || '';
+                expHTML += `
+                    <div class="entry">
+                        <strong>${company}</strong> <span class="right">${date}</span><br>
+                        Position: ${pos}<br>
+                        ${akt ? `<p>${akt.replace(/\n/g, '<br>')}</p>` : ''}
+                    </div>`;
+            });
+            
+            // PROJECT
+            let projHTML = '';
+            document.querySelectorAll('#project-container .entry').forEach(entry => {
+                const name = entry.querySelector('.proj-name').value || '';
+                if (!name) return;
+                const date = entry.querySelector('.proj-date').value || '';
+                const pos = entry.querySelector('.proj-position').value || '';
+                const akt = entry.querySelector('.proj-akt').value || '';
+                projHTML += `
+                    <div class="entry">
+                        <strong>${name}</strong> <span class="right">${date}</span><br>
+                        Position: ${pos}<br>
+                        ${akt ? `<p>${akt.replace(/\n/g, '<br>')}</p>` : ''}
+                    </div>`;
+            });
+            
+            // ORGANIZATION
+            let orgHTML = '';
+            document.querySelectorAll('#org-container .entry').forEach(entry => {
+                const name = entry.querySelector('.org-name').value || '';
+                if (!name) return;
+                const date = entry.querySelector('.org-date').value || '';
+                const pos = entry.querySelector('.org-position').value || '';
+                const akt = entry.querySelector('.org-akt').value || '';
+                orgHTML += `
+                    <div class="entry">
+                        <strong>${name}</strong> <span class="right">${date}</span><br>
+                        Division: ${pos}<br>
+                        ${akt ? `<p>${akt.replace(/\n/g, '<br>')}</p>` : ''}
+                    </div>`;
+            });
+            
+            // SOFT SKILLS
+            let softList = '';
+            document.querySelectorAll('#soft-container .entry input').forEach(inp => {
+                if (inp.value) softList += `<li>${inp.value}</li>`;
+            });
+            
+            // HARD SKILLS
+            let hardList = '';
+            document.querySelectorAll('#hard-container .entry input').forEach(inp => {
+                if (inp.value) hardList += `<li>${inp.value}</li>`;
+            });
+            
+            // LANGUAGES
+            let langList = '';
+            let langIndex = 1;
+            document.querySelectorAll('#lang-container .entry input').forEach(inp => {
+                if (inp.value) langList += `${langIndex++}. ${inp.value}<br>`;
+            });
+            
+            // HEADER TEXT (sesuai bahasa preview)
+            const headerText = previewLang === 'id' ? {
+                profile: 'RINGKASAN PROFIL',
+                education: 'PENDIDIKAN',
+                cert: 'SERTIFIKASI & PELATIHAN',
+                experience: 'PENGALAMAN KERJA',
+                project: 'PROYEK',
+                org: 'PENGALAMAN ORGANISASI',
+                skill: 'KETERAMPILAN',
+                soft: 'SOFT SKILL',
+                hard: 'HARD SKILL',
+                languages: 'BAHASA'
+            } : {
+                profile: 'PROFILE SUMMARY',
+                education: 'EDUCATION',
+                cert: 'CERTIFICATION & TRAINING',
+                experience: 'EXPERIENCE',
+                project: 'PROJECT',
+                org: 'ORGANIZATION EXPERIENCE',
+                skill: 'SKILL',
+                soft: 'SOFT SKILL',
+                hard: 'HARD SKILL',
+                languages: 'LANGUAGES'
+            };
+            
+            let fullHTML = `
+                <h1>CURRICULUM VITAE</h1>
+                <h2>${jurusan}</h2>
+                <div class="name">${name}</div>
+                <div class="contacts">
+                    Email: ${email} | Phone: ${phone} | Web: ${web}
+                </div>
+                <hr>
+                <h3>${headerText.profile}</h3>
+                <p>${profile}</p>
+                <hr>
+                <h3>${headerText.education}</h3>
+                ${eduHTML}
+                <hr>
+                <h3>${headerText.cert}</h3>
+                ${certHTML}
+                <hr>
+                <h3>${headerText.experience}</h3>
+                ${expHTML}
+                <hr>
+                <h3>${headerText.project}</h3>
+                ${projHTML}
+                <hr>
+                <h3>${headerText.org}</h3>
+                ${orgHTML}
+                <hr>
+                <h3>${headerText.skill}</h3>
+                <div class="skills-grid">
+                    <div>
+                        <strong>${headerText.soft}</strong>
+                        <ul>${softList}</ul>
+                    </div>
+                    <div>
+                        <strong>${headerText.hard}</strong>
+                        <ul>${hardList}</ul>
+                    </div>
+                </div>
+                <hr>
+                <h3>${headerText.languages}</h3>
+                <p>${langList}</p>
+            `;
+            
+            preview.innerHTML = fullHTML;
+        }
+
+        // ==================== DOWNLOAD WORD ====================
+        function downloadCV(lang) {
+            let name = document.getElementById('nama').value.trim() || "NAMA_KAMU";
+            let filename = `CV_${name.replace(/ /g, '_')}_${lang === 'id' ? 'Indonesia' : 'English'}.doc`;
+            
+            const headerText = lang === 'id' ? {
+                profile: 'RINGKASAN PROFIL',
+                education: 'PENDIDIKAN',
+                cert: 'SERTIFIKASI & PELATIHAN',
+                experience: 'PENGALAMAN KERJA',
+                project: 'PROYEK',
+                org: 'PENGALAMAN ORGANISASI',
+                skill: 'KETERAMPILAN',
+                soft: 'SOFT SKILL',
+                hard: 'HARD SKILL',
+                languages: 'BAHASA'
+            } : {
+                profile: 'PROFILE SUMMARY',
+                education: 'EDUCATION',
+                cert: 'CERTIFICATION & TRAINING',
+                experience: 'EXPERIENCE',
+                project: 'PROJECT',
+                org: 'ORGANIZATION EXPERIENCE',
+                skill: 'SKILL',
+                soft: 'SOFT SKILL',
+                hard: 'HARD SKILL',
+                languages: 'LANGUAGES'
+            };
+            
+            // Ambil semua data sama seperti preview
+            let jurusan = document.getElementById('jurusan').value || "JURUSAN KAMU";
+            let email = document.getElementById('email').value || "";
+            let phone = document.getElementById('phone').value || "";
+            let web = document.getElementById('web').value || "";
+            let profile = document.getElementById('profile').value || "";
+            
+            let eduHTML = '', certHTML = '<ul>', expHTML = '', projHTML = '', orgHTML = '';
+            let softList = '', hardList = '', langList = '';
+            let langIndex = 1;
+            
+            // Education
+            document.querySelectorAll('#education-container .entry').forEach(e => {
+                const s = e.querySelector('.edu-school').value || '';
+                if (!s) return;
+                const d = e.querySelector('.edu-date').value || '';
+                const m = e.querySelector('.edu-major').value || '';
+                const a = e.querySelector('.edu-akt').value || '';
+                eduHTML += `<div style="margin-bottom:15px;"><strong>${s}</strong> <span style="float:right;font-weight:bold;">${d}</span><br>Major: ${m}<br>${a.replace(/\n/g,'<br>')}</div>`;
+            });
+            
+            // Cert
+            document.querySelectorAll('#cert-container input').forEach(i => { if(i.value) certHTML += `<li>${i.value}</li>`; });
+            certHTML += '</ul>';
+            
+            // Experience, Project, Org (sama seperti di atas)
+            document.querySelectorAll('#experience-container .entry').forEach(e => {
+                const c = e.querySelector('.exp-company').value || '';
+                if (!c) return;
+                const d = e.querySelector('.exp-date').value || '';
+                const p = e.querySelector('.exp-position').value || '';
+                const a = e.querySelector('.exp-akt').value || '';
+                expHTML += `<div style="margin-bottom:15px;"><strong>${c}</strong> <span style="float:right;font-weight:bold;">${d}</span><br>Position: ${p}<br>${a.replace(/\n/g,'<br>')}</div>`;
+            });
+            
+            document.querySelectorAll('#project-container .entry').forEach(e => {
+                const n = e.querySelector('.proj-name').value || '';
+                if (!n) return;
+                const d = e.querySelector('.proj-date').value || '';
+                const p = e.querySelector('.proj-position').value || '';
+                const a = e.querySelector('.proj-akt').value || '';
+                projHTML += `<div style="margin-bottom:15px;"><strong>${n}</strong> <span style="float:right;font-weight:bold;">${d}</span><br>Position: ${p}<br>${a.replace(/\n/g,'<br>')}</div>`;
+            });
+            
+            document.querySelectorAll('#org-container .entry').forEach(e => {
+                const n = e.querySelector('.org-name').value || '';
+                if (!n) return;
+                const d = e.querySelector('.org-date').value || '';
+                const p = e.querySelector('.org-position').value || '';
+                const a = e.querySelector('.org-akt').value || '';
+                orgHTML += `<div style="margin-bottom:15px;"><strong>${n}</strong> <span style="float:right;font-weight:bold;">${d}</span><br>Division: ${p}<br>${a.replace(/\n/g,'<br>')}</div>`;
+            });
+            
+            // Skills & Lang
+            document.querySelectorAll('#soft-container input').forEach(i => { if(i.value) softList += `<li>${i.value}</li>`; });
+            document.querySelectorAll('#hard-container input').forEach(i => { if(i.value) hardList += `<li>${i.value}</li>`; });
+            document.querySelectorAll('#lang-container input').forEach(i => { if(i.value) langList += `${langIndex++}. ${i.value}<br>`; });
+            
+            const docHTML = `<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>CV ${name}</title>
+    <style>
+        body {font-family: Arial, sans-serif; margin: 40px; line-height: 1.6;}
+        h1 {text-align:center; font-size:28px; color:#0066cc;}
+        h2 {text-align:center; font-size:18px;}
+        .name {font-size:26px; font-weight:bold; text-align:center; color:#0066cc; margin:15px 0;}
+        .contacts {text-align:center; margin:20px 0;}
+        hr {border-top:3px solid #0066cc; margin:25px 0;}
+        h3 {color:#0066cc; border-bottom:2px solid #0066cc; padding-bottom:5px;}
+        .right {float:right; font-weight:bold; color:#0066cc;}
+        ul {padding-left:20px;}
+        .skills-grid {display:grid; grid-template-columns:1fr 1fr; gap:30px;}
+    </style>
+</head>
+<body>
+    <h1>CURRICULUM VITAE</h1>
+    <h2>${jurusan}</h2>
+    <div class="name">${name}</div>
+    <div class="contacts">Email: ${email} | Phone: ${phone} | Web: ${web}</div>
+    <hr>
+    <h3>${headerText.profile}</h3>
+    <p>${profile}</p>
+    <hr>
+    <h3>${headerText.education}</h3>
+    ${eduHTML}
+    <hr>
+    <h3>${headerText.cert}</h3>
+    ${certHTML}
+    <hr>
+    <h3>${headerText.experience}</h3>
+    ${expHTML}
+    <hr>
+    <h3>${headerText.project}</h3>
+    ${projHTML}
+    <hr>
+    <h3>${headerText.org}</h3>
+    ${orgHTML}
+    <hr>
+    <h3>${headerText.skill}</h3>
+    <div class="skills-grid">
+        <div><strong>${headerText.soft}</strong><ul>${softList}</ul></div>
+        <div><strong>${headerText.hard}</strong><ul>${hardList}</ul></div>
+    </div>
+    <hr>
+    <h3>${headerText.languages}</h3>
+    <p>${langList}</p>
+</body>
+</html>`;
+            
+            const blob = new Blob([docHTML], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert(`✅ CV ${lang.toUpperCase()} berhasil didownload! Buka di Microsoft Word.`);
+        }
+
+        // Inisialisasi
+        window.onload = function() {
+            // Tambah 1 soft & hard skill default
+            addSoftSkill();
+            addHardSkill();
+            addLanguage();
+        };
+    </script>
+</body>
+</html>
