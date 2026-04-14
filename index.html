@@ -3,1151 +3,890 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Membuat CV - Multi Language</title>
+    <title>CV Builder Professional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Library untuk Download Word -->
+    <script src="https://unpkg.com/docx@8.2.2/build/index.umd.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Arial:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap');
-        
         :root {
-            --sea-blue: #0066cc;
-            --light-blue: #e6f0ff;
-            --jp-red: #bc002d;
+            --bg-primary: #0a0f1a;
+            --bg-secondary: #111827;
+            --accent-cyan: #06b6d4;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --card-bg: rgba(17, 24, 39, 0.8);
+            --border-color: rgba(59, 130, 246, 0.3);
         }
         
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #e6f0ff, #b3d9ff);
-            color: #333;
-            line-height: 1.6;
-        }
-        
-        .page {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
             min-height: 100vh;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
+            overflow-x: hidden;
         }
         
-        #page1 {
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.2);
-            max-width: 600px;
-            margin: 40px auto;
+        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; }
+        
+        #canvas-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
         }
         
-        #page1 h1 {
-            font-size: 2.8rem;
-            color: var(--sea-blue);
-            margin-bottom: 20px;
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
         }
         
-        #page1 input {
-            width: 80%;
-            padding: 15px;
-            font-size: 1.5rem;
-            border: 3px solid var(--sea-blue);
-            border-radius: 10px;
-            margin: 20px 0;
-            text-align: center;
-        }
-        
-        .btn {
-            background: var(--sea-blue);
-            color: white;
-            padding: 15px 40px;
-            font-size: 1.3rem;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        
-        .btn:hover {
-            background: #0052a3;
-            transform: scale(1.05);
-        }
-        
-        .btn-jp {
-            background: var(--jp-red);
-        }
-        .btn-jp:hover {
-            background: #9a0025;
-        }
-        
-        #page2 { display: none; }
-        
-        .header {
-            background: var(--sea-blue);
-            color: white;
-            padding: 20px;
-            text-align: center;
-            border-radius: 15px 15px 0 0;
-            position: relative;
-        }
-        
-        .header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-        
-        .container {
-            display: flex;
-            gap: 30px;
-            max-width: 1400px;
-            margin: 0 auto;
-            flex-wrap: wrap;
-        }
-        
-        .form-panel {
-            flex: 1;
-            min-width: 380px;
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            overflow-y: auto;
-            max-height: 85vh;
-        }
-        
-        .preview-panel {
-            flex: 1;
-            min-width: 380px;
-            background: white;
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-        
-        .preview {
-            width: 100%;
-            max-width: 850px;
-            margin: 0 auto;
-            background: white;
-            padding: 40px 50px;
-            border: 2px solid #0066cc;
-            box-shadow: 0 0 20px rgba(0, 102, 204, 0.3);
-            font-size: 14px;
-            line-height: 1.5;
-            position: relative;
-        }
-        
-        .preview.jp-font {
-            font-family: 'Noto Sans JP', Arial, sans-serif;
-        }
-        
-        .preview h1 {
-            text-align: center;
-            font-size: 28px;
-            color: #0066cc;
-            margin-bottom: 5px;
-        }
-        
-        .preview h2 {
-            text-align: center;
-            font-size: 18px;
-            color: #333;
-            margin-bottom: 20px;
-        }
-        
-        .preview .name {
-            font-size: 26px;
-            font-weight: bold;
-            text-align: center;
-            margin: 15px 0;
-            color: #0066cc;
-        }
-        
-        .preview .contacts {
-            text-align: center;
-            margin-bottom: 25px;
-            font-size: 15px;
-        }
-        
-        .preview hr {
-            border: none;
-            border-top: 3px solid #0066cc;
-            margin: 25px 0;
-        }
-        
-        .preview h3 {
-            color: #0066cc;
-            font-size: 18px;
-            border-bottom: 2px solid #0066cc;
-            padding-bottom: 8px;
-            margin-bottom: 15px;
-        }
-        
-        .preview .section { margin-bottom: 25px; }
-        .preview .entry { margin-bottom: 18px; }
-        .preview .right {
-            float: right;
-            font-weight: bold;
-            color: #0066cc;
-        }
-        
-        .preview ul { padding-left: 20px; }
-        
-        .preview .skills-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-        }
-        
-        .form-group { margin-bottom: 18px; }
-        
-        .form-group label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 5px;
-            color: var(--sea-blue);
-        }
-        
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ccc;
+        .input-field {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid var(--border-color);
             border-radius: 8px;
-            font-size: 15px;
+            padding: 12px 16px;
+            color: var(--text-primary);
+            width: 100%;
+            transition: all 0.3s ease;
+            font-size: 14px;
         }
         
-        .entry {
-            background: #f8f9ff;
-            padding: 15px;
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+        }
+        
+        .input-field::placeholder { color: var(--text-secondary); }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: white;
+            padding: 14px 28px;
             border-radius: 10px;
-            margin-bottom: 15px;
-            border: 1px solid var(--sea-blue);
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+        }
+        
+        .btn-download {
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-id { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+        .btn-en { background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; }
+        .btn-jp { background: linear-gradient(135deg, #f43f5e, #e11d48); color: white; }
+        .btn-de { background: linear-gradient(135deg, #eab308, #ca8a04); color: #000; }
+        
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .loop-section {
+            background: rgba(6, 182, 212, 0.05);
+            border: 1px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .loop-item {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
             position: relative;
         }
         
-        .entry button.remove {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: #ff4444;
-            color: white;
+        .loop-item:last-child { margin-bottom: 0; }
+        
+        .btn-add {
+            background: transparent;
+            border: 2px dashed var(--accent-cyan);
+            color: var(--accent-cyan);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 13px;
+            width: 100%;
+        }
+        
+        .btn-add:hover { background: rgba(6, 182, 212, 0.1); }
+        
+        .btn-remove {
+            background: rgba(239, 68, 68, 0.2);
             border: none;
-            width: 28px;
-            height: 28px;
+            color: #ef4444;
+            width: 28px; height: 28px;
             border-radius: 50%;
             cursor: pointer;
-        }
-        
-        .add-btn {
-            background: #00cc66;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-        
-        .download-section {
-            text-align: center;
-            margin: 30px 0;
-            padding: 20px;
-            background: white;
-            border-radius: 15px;
-        }
-        
-        .footer {
-            text-align: center;
-            padding: 15px;
-            color: #0066cc;
-            font-weight: bold;
-            margin-top: auto;
-        }
-        
-        .lang-toggle {
             position: absolute;
-            top: 20px;
-            right: 20px;
-            background: white;
-            padding: 5px;
-            border-radius: 25px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            display: flex;
-            gap: 2px;
+            top: 8px; right: 8px;
+            transition: all 0.3s ease;
         }
+        
+        .btn-remove:hover { background: rgba(239, 68, 68, 0.4); }
+        
+        .time-card {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            min-width: 140px;
+        }
+        
+        .time-card .city {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        
+        .time-card .time {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--accent-cyan);
+        }
+        
+        .time-card .date {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        
+        .lang-selector { display: flex; gap: 8px; }
         
         .lang-btn {
-            padding: 8px 14px;
-            border: none;
-            background: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-secondary);
             cursor: pointer;
-            border-radius: 20px;
-            font-weight: bold;
-            transition: all 0.2s;
-            font-size: 14px;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            font-weight: 600;
         }
         
         .lang-btn.active {
-            background: var(--sea-blue);
-            color: white;
+            background: var(--accent-cyan);
+            color: var(--bg-primary);
+            border-color: var(--accent-cyan);
         }
         
-        .lang-btn.jp-active {
-            background: var(--jp-red);
-            color: white;
+        .lang-btn:hover:not(.active) {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
         }
         
-        @media (max-width: 1024px) {
-            .container { flex-direction: column; }
+        #cursor-follower {
+            position: fixed;
+            width: 300px; height: 300px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s ease;
         }
+        
+        .cursor-dot {
+            position: fixed;
+            width: 8px; height: 8px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 20px var(--accent-cyan);
+        }
+        
+        .page { display: none; min-height: 100vh; padding: 100px 20px 80px; }
+        .page.active { display: block; }
+        
+        .preview-container {
+            background: white;
+            color: #1a1a1a;
+            border-radius: 8px;
+            padding: 30px;
+            font-size: 11px;
+            line-height: 1.6;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .preview-container h1 { font-size: 18px; color: #1a1a1a; }
+        .preview-container h2 {
+            font-size: 13px;
+            color: #333;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 4px;
+            margin-top: 16px;
+            margin-bottom: 8px;
+        }
+        .preview-container p, .preview-container li { color: #444; font-size: 10px; }
+        
+        .footer {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            padding: 16px;
+            text-align: center;
+            background: linear-gradient(to top, var(--bg-primary), transparent);
+            z-index: 100;
+        }
+        
+        .footer-text { font-size: 12px; color: var(--text-secondary); letter-spacing: 2px; }
+        
+        @media (max-width: 768px) {
+            .page { padding: 80px 16px 100px; }
+            .time-card { min-width: 100px; padding: 12px; }
+            .time-card .time { font-size: 1.2rem; }
+            .btn-download { padding: 10px 12px; font-size: 10px; }
+            .lang-btn { padding: 6px 10px; font-size: 10px; }
+        }
+        
+        @media (max-width: 480px) {
+            .time-card { min-width: 80px; padding: 8px; }
+            .time-card .time { font-size: 1rem; }
+            .time-card .city { font-size: 9px; }
+        }
+        
+        .fade-in { animation: fadeIn 0.5s ease forwards; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        
+        .scroll-container { max-height: calc(100vh - 300px); overflow-y: auto; padding-right: 8px; }
+        .scroll-container::-webkit-scrollbar { width: 6px; }
+        .scroll-container::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); border-radius: 3px; }
+        .scroll-container::-webkit-scrollbar-thumb { background: var(--accent-cyan); border-radius: 3px; }
     </style>
 </head>
 <body>
-    <!-- HALAMAN 1 -->
-    <div id="page1" class="page">
-        <h1 data-i18n="welcome_title">Selamat Datang di CV Builder</h1>
-        <p style="font-size: 1.4rem; margin: 20px 0;" data-i18n="welcome_desc">Masukkan nama kamu untuk memulai</p>
-        <input type="text" id="initial-name" placeholder="NAMA KAMU" maxlength="50">
-        <br><br>
-        <button class="btn" onclick="submitName()" data-i18n="btn_submit">Submit & Lanjut</button>
-        <div class="footer">Made with Komodo Mojokerto 🐊</div>
-    </div>
-
-    <!-- HALAMAN 2 -->
-    <div id="page2" class="page">
-        <div class="header">
-            <h1><span data-i18n="welcome">Welcome</span> <span id="welcome-name" style="font-size: 2.8rem;">NAMA KAMU</span></h1>
-            <div class="lang-toggle">
-                <button class="lang-btn active" onclick="setPreviewLang('id')" id="btn-id">ID</button>
-                <button class="lang-btn" onclick="setPreviewLang('en')" id="btn-en">EN</button>
-                <button class="lang-btn" onclick="setPreviewLang('jp')" id="btn-jp">JP</button>
+    <div id="canvas-container"></div>
+    <div id="cursor-follower"></div>
+    <div class="cursor-dot"></div>
+    
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 p-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="glass-card px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+                <h1 class="text-xl md:text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">CV Builder Pro</h1>
+                <div class="flex items-center gap-4 flex-wrap">
+                    <div class="flex gap-2 md:gap-3 overflow-x-auto">
+                        <div class="time-card">
+                            <div class="city" data-translate="jakarta">Jakarta</div>
+                            <div class="time" id="time-jakarta">--:--</div>
+                            <div class="date" id="date-jakarta">--</div>
+                        </div>
+                        <div class="time-card">
+                            <div class="city" data-translate="tokyo">Tokyo</div>
+                            <div class="time" id="time-tokyo">--:--</div>
+                            <div class="date" id="date-tokyo">--</div>
+                        </div>
+                        <div class="time-card">
+                            <div class="city" data-translate="berlin">Berlin</div>
+                            <div class="time" id="time-berlin">--:--</div>
+                            <div class="date" id="date-berlin">--</div>
+                        </div>
+                    </div>
+                    <div class="lang-selector">
+                        <button class="lang-btn active" data-lang="id">ID</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="jp">JP</button>
+                        <button class="lang-btn" data-lang="de">DE</button>
+                    </div>
+                </div>
             </div>
         </div>
-
-        <div class="container">
-            <!-- FORM PANEL -->
-            <div class="form-panel">
-                <h2 style="color:#0066cc; margin-bottom:20px; border-bottom:3px solid #0066cc; padding-bottom:10px;" data-i18n="form_title">Isi Data CV Kamu</h2>
+    </header>
+    
+    <!-- Page 1 -->
+    <div id="page-1" class="page active">
+        <div class="max-w-2xl mx-auto">
+            <div class="glass-card p-8 md:p-12 text-center fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" data-translate="welcome">Selamat Datang</h2>
+                <p class="text-gray-400 mb-8" data-translate="welcome-desc">Buat CV profesional Anda dalam beberapa langkah mudah</p>
+                <div class="max-w-md mx-auto mb-8">
+                    <label class="block text-left text-sm text-gray-400 mb-2" data-translate="enter-name">Masukkan Nama Anda</label>
+                    <input type="text" id="initial-name" class="input-field text-center text-xl" placeholder="NAMA KAMU">
+                </div>
+                <button id="btn-next-page1" class="btn-primary" data-translate="next">Berikutnya</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Page 2 -->
+    <div id="page-2" class="page">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="glass-card p-6">
+                    <h2 class="text-2xl md:text-3xl font-bold italic mb-6 text-center" data-translate="fill-identity">Silahkan Mengisi Identitas Anda</h2>
+                    <div class="scroll-container">
+                        <!-- Basic Info -->
+                        <div class="mb-6 fade-in stagger-1">
+                            <div class="section-title" data-translate="basic-info">Informasi Dasar</div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm text-gray-400 mb-1" data-translate="major">Jurusan</label>
+                                    <input type="text" class="input-field" id="jurusan" placeholder="JURUSAN KAMU">
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-gray-400 mb-1" data-translate="name">Nama</label>
+                                    <input type="text" class="input-field" id="nama" placeholder="NAMA KAMU">
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-gray-400 mb-1" data-translate="email">Email</label>
+                                    <input type="email" class="input-field" id="email" placeholder="EMAIL KAMU">
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-gray-400 mb-1" data-translate="phone">Nomor Telepon</label>
+                                    <input type="tel" class="input-field" id="telepon" placeholder="NOMOR TELEPON KAMU">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm text-gray-400 mb-1" data-translate="website">Website</label>
+                                    <input type="url" class="input-field" id="website" placeholder="WEBSITE KAMU">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm text-gray-400 mb-1" data-translate="profile">Profile Summary</label>
+                                    <textarea class="input-field" id="profile" rows="4" placeholder="PROFILE KAMU"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Education -->
+                        <div class="loop-section mb-6 fade-in stagger-2">
+                            <div class="section-title" data-translate="education">Pendidikan</div>
+                            <div id="education-container"></div>
+                            <button class="btn-add" onclick="addEducation()" data-translate="add-education">+ Tambah Pendidikan</button>
+                        </div>
+                        
+                        <!-- Certification -->
+                        <div class="loop-section mb-6 fade-in stagger-3">
+                            <div class="section-title" data-translate="certification">Sertifikasi</div>
+                            <div id="certification-container"></div>
+                            <button class="btn-add" onclick="addCertification()" data-translate="add-certification">+ Tambah Sertifikasi</button>
+                        </div>
+                        
+                        <!-- Experience -->
+                        <div class="loop-section mb-6 fade-in stagger-4">
+                            <div class="section-title" data-translate="experience">Pengalaman Kerja</div>
+                            <div id="experience-container"></div>
+                            <button class="btn-add" onclick="addExperience()" data-translate="add-experience">+ Tambah Pengalaman</button>
+                        </div>
+                        
+                        <!-- Projects -->
+                        <div class="loop-section mb-6">
+                            <div class="section-title" data-translate="projects">Project</div>
+                            <div id="project-container"></div>
+                            <button class="btn-add" onclick="addProject()" data-translate="add-project">+ Tambah Project</button>
+                        </div>
+                        
+                        <!-- Organization -->
+                        <div class="loop-section mb-6">
+                            <div class="section-title" data-translate="organization">Pengalaman Organisasi</div>
+                            <div id="organization-container"></div>
+                            <button class="btn-add" onclick="addOrganization()" data-translate="add-organization">+ Tambah Organisasi</button>
+                        </div>
+                        
+                        <!-- Soft Skills -->
+                        <div class="loop-section mb-6">
+                            <div class="section-title" data-translate="soft-skills">Soft Skill</div>
+                            <div id="softskill-container" class="grid grid-cols-2 md:grid-cols-3 gap-2"></div>
+                            <button class="btn-add mt-2" onclick="addSoftSkill()" data-translate="add-softskill">+ Tambah Soft Skill</button>
+                        </div>
+                        
+                        <!-- Hard Skills -->
+                        <div class="loop-section mb-6">
+                            <div class="section-title" data-translate="hard-skills">Hard Skill</div>
+                            <div id="hardskill-container" class="grid grid-cols-2 md:grid-cols-3 gap-2"></div>
+                            <button class="btn-add mt-2" onclick="addHardSkill()" data-translate="add-hardskill">+ Tambah Hard Skill</button>
+                        </div>
+                        
+                        <!-- Languages -->
+                        <div class="loop-section mb-6">
+                            <div class="section-title" data-translate="languages">Bahasa</div>
+                            <div id="language-container" class="grid grid-cols-2 md:grid-cols-3 gap-2"></div>
+                            <button class="btn-add mt-2" onclick="addLanguage()" data-translate="add-language">+ Tambah Bahasa</button>
+                        </div>
+                        
+                        <!-- Download Buttons -->
+                        <div class="mt-8 pt-6 border-t border-gray-700">
+                            <div class="section-title" data-translate="download-cv">Download CV</div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <button class="btn-download btn-id" onclick="downloadWord('id')" data-translate="download-id">Download Word Indonesia</button>
+                                <button class="btn-download btn-en" onclick="downloadWord('en')" data-translate="download-en">Download Word Inggris</button>
+                                <button class="btn-download btn-jp" onclick="downloadWord('jp')" data-translate="download-jp">Download Word Jepang</button>
+                                <button class="btn-download btn-de" onclick="downloadWord('de')" data-translate="download-de">Download Word Jerman</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 
-                <!-- INFO DASAR -->
-                <div class="form-group">
-                    <label data-i18n="lbl_major">Jurusan Kamu</label>
-                    <input type="text" id="jurusan" placeholder="JURUSAN KAMU" oninput="updatePreview()">
-                </div>
-                <div class="form-group">
-                    <label data-i18n="lbl_name">Nama Kamu</label>
-                    <input type="text" id="nama" placeholder="NAMA KAMU" oninput="updatePreview()">
-                </div>
-                <div class="form-group">
-                    <label data-i18n="lbl_email">Email</label>
-                    <input type="text" id="email" placeholder="EMAIL KAMU" oninput="updatePreview()">
-                </div>
-                <div class="form-group">
-                    <label data-i18n="lbl_phone">Nomor Telepon</label>
-                    <input type="text" id="phone" placeholder="NOMOR TELEPON KAMU" oninput="updatePreview()">
-                </div>
-                <div class="form-group">
-                    <label data-i18n="lbl_web">Website</label>
-                    <input type="text" id="web" placeholder="WEBSITE KAMU" oninput="updatePreview()">
-                </div>
-                <div class="form-group">
-                    <label data-i18n="lbl_profile">Profile Summary</label>
-                    <textarea id="profile" rows="4" placeholder="PROFILE KAMU" oninput="updatePreview()"></textarea>
-                </div>
-
-                <!-- EDUCATION -->
-                <h3 style="color:#0066cc; margin:25px 0 10px;" data-i18n="section_education">Pendidikan <span style="font-size:12px">(max 5)</span></h3>
-                <div id="education-container"></div>
-                <button class="add-btn" onclick="addEducation()" data-i18n="btn_add_education">+ Tambah Pendidikan</button>
-
-                <!-- CERTIFICATION -->
-                <h3 style="color:#0066cc; margin:25px 0 10px;" data-i18n="section_cert">Sertifikasi & Training <span style="font-size:12px">(max 5)</span></h3>
-                <div id="cert-container"></div>
-                <button class="add-btn" onclick="addCertification()" data-i18n="btn_add_cert">+ Tambah Sertifikasi</button>
-
-                <!-- EXPERIENCE -->
-                <h3 style="color:#0066cc; margin:25px 0 10px;" data-i18n="section_experience">Pengalaman Kerja <span style="font-size:12px">(max 5)</span></h3>
-                <div id="experience-container"></div>
-                <button class="add-btn" onclick="addExperience()" data-i18n="btn_add_exp">+ Tambah Pengalaman</button>
-
-                <!-- PROJECT -->
-                <h3 style="color:#0066cc; margin:25px 0 10px;" data-i18n="section_project">Project <span style="font-size:12px">(max 5)</span></h3>
-                <div id="project-container"></div>
-                <button class="add-btn" onclick="addProject()" data-i18n="btn_add_project">+ Tambah Project</button>
-
-                <!-- ORGANIZATION -->
-                <h3 style="color:#0066cc; margin:25px 0 10px;" data-i18n="section_org">Pengalaman Organisasi <span style="font-size:12px">(max 5)</span></h3>
-                <div id="org-container"></div>
-                <button class="add-btn" onclick="addOrganization()" data-i18n="btn_add_org">+ Tambah Organisasi</button>
-
-                <!-- SOFT SKILLS -->
-                <h3 style="color:#0066cc; margin:25px 0 10px;" data-i18n="section_soft">Soft Skill <span style="font-size:12px">(max 6)</span></h3>
-                <div id="soft-container"></div>
-                <button class="add-btn" onclick="addSoftSkill()" data-i18n="btn_add_soft">+ Tambah Soft Skill</button>
-
-                <!-- HARD SKILLS -->
-                <h3 style="color:#0066cc; margin:25px 0 10px;" data-i18n="section_hard">Hard Skill <span style="font-size:12px">(max 9)</span></h3>
-                <div id="hard-container"></div>
-                <button class="add-btn" onclick="addHardSkill()" data-i18n="btn_add_hard">+ Tambah Hard Skill</button>
-
-                <!-- LANGUAGES -->
-                <h3 style="color:#0066cc; margin:25px 0 10px;" data-i18n="section_lang">Bahasa <span style="font-size:12px">(max 3)</span></h3>
-                <div id="lang-container"></div>
-                <button class="add-btn" onclick="addLanguage()" data-i18n="btn_add_lang">+ Tambah Bahasa</button>
-            </div>
-
-            <!-- PREVIEW PANEL -->
-            <div class="preview-panel">
-                <h2 style="text-align:center; color:#0066cc;" data-i18n="preview_title">Preview CV (Live)</h2>
-                <div id="cv-preview" class="preview">
-                    <!-- JS akan isi -->
+                <!-- Preview Section -->
+                <div class="glass-card p-6 hidden lg:block">
+                    <h3 class="text-xl font-bold mb-4 text-cyan-400" data-translate="live-preview">Live Preview</h3>
+                    <div class="preview-container" id="cv-preview">
+                        <p class="text-gray-400 text-center" data-translate="fill-form">Isi form untuk melihat preview...</p>
+                    </div>
                 </div>
             </div>
         </div>
-
-        <!-- DOWNLOAD -->
-        <div class="download-section">
-            <button class="btn" onclick="downloadCV('id')" style="margin:10px; font-size:1.2rem; padding:15px 35px;">
-                📥 Download CV Indonesia (.doc)
-            </button>
-            <button class="btn" onclick="downloadCV('en')" style="margin:10px; font-size:1.2rem; padding:15px 35px;">
-                📥 Download CV English (.doc)
-            </button>
-            <br>
-            <button class="btn btn-jp" onclick="downloadCV('jp')" style="margin:10px; font-size:1.2rem; padding:15px 35px;">
-                🇯🇵 Download CV 日本語 (.doc)
-            </button>
-            <p style="margin-top:15px; font-size:0.9rem; color:#666;" data-i18n="download_note">
-                File akan terbuka sempurna di Microsoft Word. Format .doc kompatibel dengan semua versi Word.
-            </p>
-        </div>
-
-        <div class="footer">Made with Komodo Mojokerto 🐊</div>
     </div>
-
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <span class="footer-text">Made With RS</span>
+    </footer>
+    
+    <script type="module">
+        import * as THREE from 'three';
+        
+        // 3D Background
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+        
+        const bgCanvas = document.createElement('canvas');
+        bgCanvas.width = 512; bgCanvas.height = 512;
+        const bgCtx = bgCanvas.getContext('2d');
+        const bgGradient = bgCtx.createLinearGradient(0, 0, 512, 512);
+        bgGradient.addColorStop(0, '#0f2847');
+        bgGradient.addColorStop(0.5, '#1a2f4a');
+        bgGradient.addColorStop(1, '#2a1a4a');
+        bgCtx.fillStyle = bgGradient;
+        bgCtx.fillRect(0, 0, 512, 512);
+        scene.background = new THREE.CanvasTexture(bgCanvas);
+        
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particleCount = 1500;
+        const posArray = new Float32Array(particleCount * 3);
+        const colorsArray = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount * 3; i += 3) {
+            posArray[i] = (Math.random() - 0.5) * 50;
+            posArray[i + 1] = (Math.random() - 0.5) * 50;
+            posArray[i + 2] = (Math.random() - 0.5) * 50;
+            const color = new THREE.Color();
+            color.setHSL(0.55 + Math.random() * 0.1, 0.8, 0.6);
+            colorsArray[i] = color.r; colorsArray[i + 1] = color.g; colorsArray[i + 2] = color.b;
+        }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
+        const particlesMesh = new THREE.Points(particlesGeometry, new THREE.PointsMaterial({ size: 0.1, vertexColors: true, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending }));
+        scene.add(particlesMesh);
+        
+        const shapes = [];
+        for (let i = 0; i < 15; i++) {
+            const geometries = [new THREE.IcosahedronGeometry(1, 0), new THREE.OctahedronGeometry(1, 0), new THREE.TetrahedronGeometry(1, 0)];
+            const mesh = new THREE.Mesh(geometries[Math.floor(Math.random() * geometries.length)], new THREE.MeshBasicMaterial({ color: new THREE.Color().setHSL(0.55 + Math.random() * 0.15, 0.7, 0.5), wireframe: true, transparent: true, opacity: 0.3 }));
+            mesh.position.set((Math.random() - 0.5) * 30, (Math.random() - 0.5) * 30, (Math.random() - 0.5) * 20 - 5);
+            mesh.userData = { rotationSpeed: (Math.random() - 0.5) * 0.01, floatSpeed: Math.random() * 0.5 + 0.5, floatOffset: Math.random() * Math.PI * 2 };
+            shapes.push(mesh); scene.add(mesh);
+        }
+        camera.position.z = 20;
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => { mouseX = (e.clientX / window.innerWidth - 0.5) * 2; mouseY = (e.clientY / window.innerHeight - 0.5) * 2; });
+        function animate() {
+            requestAnimationFrame(animate);
+            const time = Date.now() * 0.001;
+            particlesMesh.rotation.y += 0.0005; particlesMesh.rotation.x += 0.0002;
+            shapes.forEach(shape => { shape.rotation.x += shape.userData.rotationSpeed; shape.rotation.y += shape.userData.rotationSpeed * 0.5; shape.position.y += Math.sin(time * shape.userData.floatSpeed + shape.userData.floatOffset) * 0.005; });
+            camera.position.x += (mouseX * 2 - camera.position.x) * 0.02; camera.position.y += (-mouseY * 2 - camera.position.y) * 0.02;
+            camera.lookAt(scene.position);
+            renderer.render(scene, camera);
+        }
+        animate();
+        window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+    </script>
+    
     <script>
-        // ==================== TRANSLATION DICTIONARY ====================
+        // ==================== KONFIGURASI UTAMA ====================
+        let currentLang = 'id';
+        let educationCount = 0, certificationCount = 0, experienceCount = 0, projectCount = 0, organizationCount = 0, softSkillCount = 0, hardSkillCount = 0, languageCount = 0;
+        
+        // ==================== AUTO TRANSLATE DATABASE ====================
+        // Database ini berfungsi seperti kamus untuk menerjemahkan istilah CV
         const translations = {
             id: {
-                welcome_title: "Selamat Datang di CV Builder",
-                welcome_desc: "Masukkan nama kamu untuk memulai",
-                btn_submit: "Submit & Lanjut ke Halaman CV",
-                welcome: "Selamat Datang",
-                form_title: "Isi Data CV Kamu",
-                lbl_major: "Jurusan Kamu",
-                lbl_name: "Nama Kamu",
-                lbl_email: "Email",
-                lbl_phone: "Nomor Telepon",
-                lbl_web: "Website",
-                lbl_profile: "Profile Summary",
-                section_education: "Pendidikan",
-                section_cert: "Sertifikasi & Pelatihan",
-                section_experience: "Pengalaman Kerja",
-                section_project: "Project",
-                section_org: "Pengalaman Organisasi",
-                section_soft: "Soft Skill",
-                section_hard: "Hard Skill",
-                section_lang: "Bahasa",
-                btn_add_education: "+ Tambah Pendidikan",
-                btn_add_cert: "+ Tambah Sertifikasi",
-                btn_add_exp: "+ Tambah Pengalaman Kerja",
-                btn_add_project: "+ Tambah Project",
-                btn_add_org: "+ Tambah Organisasi",
-                btn_add_soft: "+ Tambah Soft Skill",
-                btn_add_hard: "+ Tambah Hard Skill",
-                btn_add_lang: "+ Tambah Bahasa",
-                preview_title: "Preview CV (Live)",
-                download_note: "File akan terbuka sempurna di Microsoft Word. Format .doc kompatibel dengan semua versi Word.",
-                // Preview labels
-                cv_title: "CURRICULUM VITAE",
-                lbl_profile_preview: "RINGKASAN PROFIL",
-                lbl_education: "PENDIDIKAN",
-                lbl_cert: "SERTIFIKASI & PELATIHAN",
-                lbl_experience: "PENGALAMAN KERJA",
-                lbl_project: "PROYEK",
-                lbl_org: "PENGALAMAN ORGANISASI",
-                lbl_skill: "KETERAMPILAN",
-                lbl_soft: "SOFT SKILL",
-                lbl_hard: "HARD SKILL",
-                lbl_languages: "BAHASA",
-                lbl_major_field: "Jurusan",
-                lbl_position: "Posisi",
-                lbl_division: "Divisi",
-                // Form placeholders
-                ph_school: "Nama Sekolah/Universitas",
-                ph_date: "Tanggal (contoh: 2020-2024)",
-                ph_major: "Jurusan / Bidang Studi",
-                ph_activity: "Aktivitas / Pencapaian",
-                ph_cert: "Nama Sertifikasi",
-                ph_company: "Nama Perusahaan",
-                ph_duration: "Durasi / Periode",
-                ph_position: "Posisi / Jabatan",
-                ph_proj_name: "Nama Project",
-                ph_org_name: "Nama Organisasi",
-                ph_skill: "Nama Skill",
-                ph_language: "Nama Bahasa",
-                alert_edu: "Maksimal 5 pendidikan!",
-                alert_cert: "Maksimal 5 sertifikasi!",
-                alert_exp: "Maksimal 5 pengalaman kerja!",
-                alert_proj: "Maksimal 5 project!",
-                alert_org: "Maksimal 5 organisasi!",
-                alert_soft: "Maksimal 6 soft skill!",
-                alert_hard: "Maksimal 9 hard skill!",
-                alert_lang: "Maksimal 3 bahasa!",
-                download_success: "✅ CV berhasil didownload! Buka di Microsoft Word."
+                'welcome': 'Selamat Datang', 'welcome-desc': 'Buat CV profesional Anda dalam beberapa langkah mudah', 'enter-name': 'Masukkan Nama Anda', 'next': 'Berikutnya',
+                'fill-identity': 'Silahkan Mengisi Identitas Anda', 'basic-info': 'Informasi Dasar', 'major': 'Jurusan', 'name': 'Nama', 'email': 'Email', 'phone': 'Nomor Telepon',
+                'website': 'Website', 'profile': 'Profile Summary', 'education': 'Pendidikan', 'certification': 'Sertifikasi', 'experience': 'Pengalaman Kerja',
+                'projects': 'Project', 'organization': 'Pengalaman Organisasi', 'soft-skills': 'Soft Skill', 'hard-skills': 'Hard Skill', 'languages': 'Bahasa',
+                'download-cv': 'Download CV', 'download-id': 'Download Word Indonesia', 'download-en': 'Download Word Inggris', 'download-jp': 'Download Word Jepang',
+                'download-de': 'Download Word Jerman', 'live-preview': 'Live Preview', 'fill-form': 'Isi form untuk melihat preview...',
+                'add-education': '+ Tambah Pendidikan', 'add-certification': '+ Tambah Sertifikasi', 'add-experience': '+ Tambah Pengalaman', 'add-project': '+ Tambah Project',
+                'add-organization': '+ Tambah Organisasi', 'add-softskill': '+ Tambah Soft Skill', 'add-hardskill': '+ Tambah Hard Skill', 'add-language': '+ Tambah Bahasa',
+                'jakarta': 'Jakarta', 'tokyo': 'Tokyo', 'berlin': 'Berlin',
+                'cv-title': 'CURRICULUM VITAE', 'profile-summary': 'PROFILE SUMMARY', 'edu-title': 'EDUCATION', 'exp-title': 'EXPERIENCE', 'skill': 'SKILL',
+                'label-major': 'Major', 'label-position': 'Position', 'label-division': 'Division', 'label-email': 'Email', 'label-phone': 'Phone Number', 'label-web': 'Web',
+                'soft-skill-title': 'SOFT SKILL', 'hard-skill-title': 'HARD SKILL'
             },
             en: {
-                welcome_title: "Welcome to CV Builder",
-                welcome_desc: "Enter your name to get started",
-                btn_submit: "Submit & Go to CV Page",
-                welcome: "Welcome",
-                form_title: "Fill Your CV Data",
-                lbl_major: "Your Major",
-                lbl_name: "Your Name",
-                lbl_email: "Email",
-                lbl_phone: "Phone Number",
-                lbl_web: "Website",
-                lbl_profile: "Profile Summary",
-                section_education: "Education",
-                section_cert: "Certification & Training",
-                section_experience: "Work Experience",
-                section_project: "Project",
-                section_org: "Organization Experience",
-                section_soft: "Soft Skill",
-                section_hard: "Hard Skill",
-                section_lang: "Languages",
-                btn_add_education: "+ Add Education",
-                btn_add_cert: "+ Add Certification",
-                btn_add_exp: "+ Add Work Experience",
-                btn_add_project: "+ Add Project",
-                btn_add_org: "+ Add Organization",
-                btn_add_soft: "+ Add Soft Skill",
-                btn_add_hard: "+ Add Hard Skill",
-                btn_add_lang: "+ Add Language",
-                preview_title: "CV Preview (Live)",
-                download_note: "File will open perfectly in Microsoft Word. .doc format is compatible with all Word versions.",
-                // Preview labels
-                cv_title: "CURRICULUM VITAE",
-                lbl_profile_preview: "PROFILE SUMMARY",
-                lbl_education: "EDUCATION",
-                lbl_cert: "CERTIFICATION & TRAINING",
-                lbl_experience: "WORK EXPERIENCE",
-                lbl_project: "PROJECT",
-                lbl_org: "ORGANIZATION EXPERIENCE",
-                lbl_skill: "SKILLS",
-                lbl_soft: "SOFT SKILLS",
-                lbl_hard: "HARD SKILLS",
-                lbl_languages: "LANGUAGES",
-                lbl_major_field: "Major",
-                lbl_position: "Position",
-                lbl_division: "Division",
-                // Form placeholders
-                ph_school: "School/University Name",
-                ph_date: "Date (e.g., 2020-2024)",
-                ph_major: "Major / Field of Study",
-                ph_activity: "Activities / Achievements",
-                ph_cert: "Certification Name",
-                ph_company: "Company Name",
-                ph_duration: "Duration / Period",
-                ph_position: "Position / Title",
-                ph_proj_name: "Project Name",
-                ph_org_name: "Organization Name",
-                ph_skill: "Skill Name",
-                ph_language: "Language Name",
-                alert_edu: "Maximum 5 education entries!",
-                alert_cert: "Maximum 5 certifications!",
-                alert_exp: "Maximum 5 work experiences!",
-                alert_proj: "Maximum 5 projects!",
-                alert_org: "Maximum 5 organizations!",
-                alert_soft: "Maximum 6 soft skills!",
-                alert_hard: "Maximum 9 hard skills!",
-                alert_lang: "Maximum 3 languages!",
-                download_success: "✅ CV downloaded successfully! Open in Microsoft Word."
+                'welcome': 'Welcome', 'welcome-desc': 'Create your professional CV in a few easy steps', 'enter-name': 'Enter Your Name', 'next': 'Next',
+                'fill-identity': 'Please Fill In Your Identity', 'basic-info': 'Basic Information', 'major': 'Major', 'name': 'Name', 'email': 'Email', 'phone': 'Phone Number',
+                'website': 'Website', 'profile': 'Profile Summary', 'education': 'Education', 'certification': 'Certification', 'experience': 'Work Experience',
+                'projects': 'Projects', 'organization': 'Organization Experience', 'soft-skills': 'Soft Skills', 'hard-skills': 'Hard Skills', 'languages': 'Languages',
+                'download-cv': 'Download CV', 'download-id': 'Download Word Indonesian', 'download-en': 'Download Word English', 'download-jp': 'Download Word Japanese',
+                'download-de': 'Download Word German', 'live-preview': 'Live Preview', 'fill-form': 'Fill the form to see preview...',
+                'add-education': '+ Add Education', 'add-certification': '+ Add Certification', 'add-experience': '+ Add Experience', 'add-project': '+ Add Project',
+                'add-organization': '+ Add Organization', 'add-softskill': '+ Add Soft Skill', 'add-hardskill': '+ Add Hard Skill', 'add-language': '+ Add Language',
+                'jakarta': 'Jakarta', 'tokyo': 'Tokyo', 'berlin': 'Berlin',
+                'cv-title': 'CURRICULUM VITAE', 'profile-summary': 'PROFILE SUMMARY', 'edu-title': 'EDUCATION', 'exp-title': 'EXPERIENCE', 'skill': 'SKILL',
+                'label-major': 'Major', 'label-position': 'Position', 'label-division': 'Division', 'label-email': 'Email', 'label-phone': 'Phone Number', 'label-web': 'Web',
+                'soft-skill-title': 'SOFT SKILL', 'hard-skill-title': 'HARD SKILL'
             },
             jp: {
-                welcome_title: "CVビルダーへようこそ",
-                welcome_desc: "始めるには名前を入力してください",
-                btn_submit: "送信してCVページへ",
-                welcome: "ようこそ",
-                form_title: "CVデータを入力",
-                lbl_major: "専攻",
-                lbl_name: "氏名",
-                lbl_email: "メールアドレス",
-                lbl_phone: "電話番号",
-                lbl_web: "ウェブサイト",
-                lbl_profile: "プロフィール概要",
-                section_education: "学歴",
-                section_cert: "資格・研修",
-                section_experience: "職歴",
-                section_project: "プロジェクト",
-                section_org: "組織活動",
-                section_soft: "ソフトスキル",
-                section_hard: "ハードスキル",
-                section_lang: "言語",
-                btn_add_education: "+ 学歴を追加",
-                btn_add_cert: "+ 資格を追加",
-                btn_add_exp: "+ 職歴を追加",
-                btn_add_project: "+ プロジェクトを追加",
-                btn_add_org: "+ 組織活動を追加",
-                btn_add_soft: "+ ソフトスキルを追加",
-                btn_add_hard: "+ ハードスキルを追加",
-                btn_add_lang: "+ 言語を追加",
-                preview_title: "CVプレビュー（ライブ）",
-                download_note: "ファイルはMicrosoft Wordで完璧に開きます。.doc形式はすべてのWordバージョンと互換性があります。",
-                // Preview labels
-                cv_title: "職務経歴書",
-                lbl_profile_preview: "プロフィール概要",
-                lbl_education: "学歴",
-                lbl_cert: "資格・研修",
-                lbl_experience: "職歴",
-                lbl_project: "プロジェクト",
-                lbl_org: "組織活動経験",
-                lbl_skill: "スキル",
-                lbl_soft: "ソフトスキル",
-                lbl_hard: "ハードスキル",
-                lbl_languages: "言語",
-                lbl_major_field: "専攻",
-                lbl_position: "役職",
-                lbl_division: "部署",
-                // Form placeholders
-                ph_school: "学校・大学名",
-                ph_date: "期間（例：2020-2024）",
-                ph_major: "専攻 / 研究分野",
-                ph_activity: "活動内容 / 実績",
-                ph_cert: "資格名",
-                ph_company: "会社名",
-                ph_duration: "勤務期間",
-                ph_position: "役職 / 職位",
-                ph_proj_name: "プロジェクト名",
-                ph_org_name: "組織名",
-                ph_skill: "スキル名",
-                ph_language: "言語名",
-                alert_edu: "学歴は最大5件までです！",
-                alert_cert: "資格は最大5件までです！",
-                alert_exp: "職歴は最大5件までです！",
-                alert_proj: "プロジェクトは最大5件までです！",
-                alert_org: "組織活動は最大5件までです！",
-                alert_soft: "ソフトスキルは最大6件までです！",
-                alert_hard: "ハードスキルは最大9件までです！",
-                alert_lang: "言語は最大3件までです！",
-                download_success: "✅ CVのダウンロードが完了しました！Microsoft Wordで開いてください。"
+                'welcome': 'ようこそ', 'welcome-desc': '簡単なステップでプロフェッショナルなCVを作成', 'enter-name': 'お名前を入力してください', 'next': '次へ',
+                'fill-identity': '本人情報を入力してください', 'basic-info': '基本情報', 'major': '専攻', 'name': '氏名', 'email': 'メール', 'phone': '電話番号',
+                'website': 'ウェブサイト', 'profile': 'プロフィール概要', 'education': '学歴', 'certification': '資格', 'experience': '職歴',
+                'projects': 'プロジェクト', 'organization': '組織経験', 'soft-skills': 'ソフトスキル', 'hard-skills': 'ハードスキル', 'languages': '言語',
+                'download-cv': 'CVをダウンロード', 'download-id': 'Word版インドネシア語', 'download-en': 'Word版英語', 'download-jp': 'Word版日本語',
+                'download-de': 'Word版ドイツ語', 'live-preview': 'ライブプレビュー', 'fill-form': 'フォームに入力してプレビューを表示...',
+                'add-education': '+ 学歴を追加', 'add-certification': '+ 資格を追加', 'add-experience': '+ 職歴を追加', 'add-project': '+ プロジェクトを追加',
+                'add-organization': '+ 組織を追加', 'add-softskill': '+ ソフトスキルを追加', 'add-hardskill': '+ ハードスキルを追加', 'add-language': '+ 言語を追加',
+                'jakarta': 'ジャカルタ', 'tokyo': '東京', 'berlin': 'ベルリン',
+                'cv-title': '履歴書', 'profile-summary': 'プロフィール概要', 'edu-title': '学歴', 'exp-title': '職歴', 'skill': 'スキル',
+                'label-major': '専攻', 'label-position': '役職', 'label-division': '部門', 'label-email': 'メール', 'label-phone': '電話番号', 'label-web': 'ウェブ',
+                'soft-skill-title': 'ソフトスキル', 'hard-skill-title': 'ハードスキル'
+            },
+            de: {
+                'welcome': 'Willkommen', 'welcome-desc': 'Erstellen Sie Ihren professionellen Lebenslauf in wenigen einfachen Schritten', 'enter-name': 'Geben Sie Ihren Namen ein', 'next': 'Weiter',
+                'fill-identity': 'Bitte füllen Sie Ihre Daten aus', 'basic-info': 'Grundinformationen', 'major': 'Studiengang', 'name': 'Name', 'email': 'E-Mail', 'phone': 'Telefonnummer',
+                'website': 'Website', 'profile': 'Profilzusammenfassung', 'education': 'Bildung', 'certification': 'Zertifizierung', 'experience': 'Berufserfahrung',
+                'projects': 'Projekte', 'organization': 'Organisationserfahrung', 'soft-skills': 'Soft Skills', 'hard-skills': 'Hard Skills', 'languages': 'Sprachen',
+                'download-cv': 'CV herunterladen', 'download-id': 'Word Indonesisch', 'download-en': 'Word Englisch', 'download-jp': 'Word Japanisch',
+                'download-de': 'Word Deutsch', 'live-preview': 'Live-Vorschau', 'fill-form': 'Formular ausfüllen für Vorschau...',
+                'add-education': '+ Bildung hinzufügen', 'add-certification': '+ Zertifizierung hinzufügen', 'add-experience': '+ Erfahrung hinzufügen', 'add-project': '+ Projekt hinzufügen',
+                'add-organization': '+ Organisation hinzufügen', 'add-softskill': '+ Soft Skill hinzufügen', 'add-hardskill': '+ Hard Skill hinzufügen', 'add-language': '+ Sprache hinzufügen',
+                'jakarta': 'Jakarta', 'tokyo': 'Tokio', 'berlin': 'Berlin',
+                'cv-title': 'LEBENSLAUF', 'profile-summary': 'PROFILZUSAMMENFASSUNG', 'edu-title': 'BILDUNG', 'exp-title': 'BERUFSERFAHRUNG', 'skill': 'KENNTNISSE',
+                'label-major': 'Studiengang', 'label-position': 'Position', 'label-division': 'Abteilung', 'label-email': 'E-Mail', 'label-phone': 'Telefonnummer', 'label-web': 'Web',
+                'soft-skill-title': 'SOFT SKILLS', 'hard-skill-title': 'HARD SKILLS'
             }
         };
-
-        // ==================== GLOBAL VARIABLES ====================
-        let previewLang = 'id';
-        let eduCount = 0, certCount = 0, expCount = 0, projCount = 0, orgCount = 0;
-        let softCount = 0, hardCount = 0, langCount = 0;
-
-        const MAX_EDU = 5, MAX_CERT = 5, MAX_EXP = 5, MAX_PROJ = 5, MAX_ORG = 5;
-        const MAX_SOFT = 6, MAX_HARD = 9, MAX_LANG = 3;
-
-        // ==================== LANGUAGE FUNCTIONS ====================
-        function setPreviewLang(lang) {
-            previewLang = lang;
-            
-            // Update button styles
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.classList.remove('active', 'jp-active');
+        
+        // ==================== FUNGSI WAKTU REALTIME ====================
+        function updateTimes() {
+            const now = new Date();
+            const format = (tz) => new Date(now.toLocaleString('en-US', { timeZone: tz }));
+            const setTime = (id, time) => {
+                document.getElementById(`time-${id}`).textContent = time.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+                document.getElementById(`date-${id}`).textContent = time.toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
+            };
+            setTime('jakarta', format('Asia/Jakarta'));
+            setTime('tokyo', format('Asia/Tokyo'));
+            setTime('berlin', format('Europe/Berlin'));
+        }
+        setInterval(updateTimes, 1000); updateTimes();
+        
+        // ==================== FUNGSI CURSOR ANIMATION ====================
+        const cursorFollower = document.getElementById('cursor-follower');
+        const cursorDot = document.querySelector('.cursor-dot');
+        let cursorX = 0, cursorY = 0, followerX = 0, followerY = 0;
+        document.addEventListener('mousemove', (e) => { cursorX = e.clientX; cursorY = e.clientY; cursorDot.style.left = cursorX + 'px'; cursorDot.style.top = cursorY + 'px'; });
+        function animateCursor() { followerX += (cursorX - followerX) * 0.1; followerY += (cursorY - followerY) * 0.1; cursorFollower.style.left = followerX + 'px'; cursorFollower.style.top = followerY + 'px'; requestAnimationFrame(animateCursor); }
+        animateCursor();
+        
+        // ==================== FUNGSI AUTO TRANSLATE ====================
+        function translatePage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.dataset.translate;
+                if (translations[lang] && translations[lang][key]) el.textContent = translations[lang][key];
             });
-            document.getElementById(`btn-${lang}`).classList.add(lang === 'jp' ? 'jp-active' : 'active');
-            
-            // Update form labels and placeholders
-            updateFormLabels();
             updatePreview();
         }
-
-        function updateFormLabels() {
-            const t = translations[previewLang];
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => translatePage(btn.dataset.lang)));
+        
+        // ==================== NAVIGASI PAGE ====================
+        document.getElementById('btn-next-page1').addEventListener('click', () => {
+            document.getElementById('nama').value = document.getElementById('initial-name').value.trim();
+            document.getElementById('page-1').classList.remove('active');
+            document.getElementById('page-2').classList.add('active');
+            updatePreview();
+        });
+        
+        // ==================== FUNGSI LOOP INPUT ====================
+        function addEducation() { if (educationCount >= 8) return; educationCount++; document.getElementById('education-container').insertAdjacentHTML('beforeend', `<div class="loop-item" id="education-${educationCount}"><button class="btn-remove" onclick="removeItem('education-${educationCount}')">×</button><div class="grid grid-cols-1 md:grid-cols-2 gap-2"><input type="text" class="input-field" placeholder="NAMA SEKOLAH ${educationCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="TANGGAL SEKOLAH ${educationCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="JURUSAN KAMU ${educationCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="AKTIFITAS SEKOLAH ${educationCount}" onchange="updatePreview()"></div></div>`); }
+        function addCertification() { if (certificationCount >= 50) return; certificationCount++; document.getElementById('certification-container').insertAdjacentHTML('beforeend', `<div class="loop-item" id="certification-${certificationCount}"><button class="btn-remove" onclick="removeItem('certification-${certificationCount}')">×</button><input type="text" class="input-field" placeholder="SERTIFIKASI ${certificationCount}" onchange="updatePreview()"></div>`); }
+        function addExperience() { if (experienceCount >= 50) return; experienceCount++; document.getElementById('experience-container').insertAdjacentHTML('beforeend', `<div class="loop-item" id="experience-${experienceCount}"><button class="btn-remove" onclick="removeItem('experience-${experienceCount}')">×</button><div class="grid grid-cols-1 md:grid-cols-2 gap-2"><input type="text" class="input-field" placeholder="NAMA PT ${experienceCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="LAMA KERJA ${experienceCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="POSISI ${experienceCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="AKTIFITAS KERJA ${experienceCount}" onchange="updatePreview()"></div></div>`); }
+        function addProject() { if (projectCount >= 50) return; projectCount++; document.getElementById('project-container').insertAdjacentHTML('beforeend', `<div class="loop-item" id="project-${projectCount}"><button class="btn-remove" onclick="removeItem('project-${projectCount}')">×</button><div class="grid grid-cols-1 md:grid-cols-2 gap-2"><input type="text" class="input-field" placeholder="PROJECT ${projectCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="LAMA PROJECT ${projectCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="POSISI PROJECT ${projectCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="AKTIFITAS PROJECT ${projectCount}" onchange="updatePreview()"></div></div>`); }
+        function addOrganization() { if (organizationCount >= 50) return; organizationCount++; document.getElementById('organization-container').insertAdjacentHTML('beforeend', `<div class="loop-item" id="organization-${organizationCount}"><button class="btn-remove" onclick="removeItem('organization-${organizationCount}')">×</button><div class="grid grid-cols-1 md:grid-cols-2 gap-2"><input type="text" class="input-field" placeholder="ORGANISASI ${organizationCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="LAMA ORGANISASI ${organizationCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="POSISI ORGANISASI ${organizationCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="AKTIFITAS ORGANISASI ${organizationCount}" onchange="updatePreview()"></div></div>`); }
+        function addSoftSkill() { if (softSkillCount >= 60) return; softSkillCount++; document.getElementById('softskill-container').insertAdjacentHTML('beforeend', `<div class="relative" id="softskill-${softSkillCount}"><input type="text" class="input-field pr-8" placeholder="SOFT SKILL ${softSkillCount}" onchange="updatePreview()"><button class="btn-remove" style="top: 50%; transform: translateY(-50%); right: 4px; width: 20px; height: 20px; font-size: 10px;" onclick="removeItem('softskill-${softSkillCount}')">×</button></div>`); }
+        function addHardSkill() { if (hardSkillCount >= 60) return; hardSkillCount++; document.getElementById('hardskill-container').insertAdjacentHTML('beforeend', `<div class="relative" id="hardskill-${hardSkillCount}"><input type="text" class="input-field pr-8" placeholder="HARD SKILL ${hardSkillCount}" onchange="updatePreview()"><button class="btn-remove" style="top: 50%; transform: translateY(-50%); right: 4px; width: 20px; height: 20px; font-size: 10px;" onclick="removeItem('hardskill-${hardSkillCount}')">×</button></div>`); }
+        function addLanguage() { if (languageCount >= 30) return; languageCount++; document.getElementById('language-container').insertAdjacentHTML('beforeend', `<div class="relative" id="language-${languageCount}"><input type="text" class="input-field pr-8" placeholder="BAHASA ${languageCount}" onchange="updatePreview()"><button class="btn-remove" style="top: 50%; transform: translateY(-50%); right: 4px; width: 20px; height: 20px; font-size: 10px;" onclick="removeItem('language-${languageCount}')">×</button></div>`); }
+        
+        window.removeItem = function(id) { const el = document.getElementById(id); if (el) { el.remove(); updatePreview(); } };
+        
+        // ==================== FUNGSI PREVIEW ====================
+        function updatePreview() {
+            const preview = document.getElementById('cv-preview');
+            const t = translations[currentLang];
             
-            // Update static labels with data-i18n attribute
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (t[key]) {
-                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-                        el.placeholder = t[key] || el.placeholder;
-                    } else {
-                        // Handle labels with child spans (like max count)
-                        const original = el.innerHTML;
-                        const spanMatch = original.match(/<span[^>]*>.*?<\/span>/);
-                        if (spanMatch && key.includes('section_')) {
-                            el.innerHTML = t[key] + ' ' + spanMatch[0];
-                        } else {
-                            el.textContent = t[key];
-                        }
-                    }
+            const nama = document.getElementById('nama').value || 'NAMA KAMU';
+            const jurusan = document.getElementById('jurusan').value || 'JURUSAN KAMU';
+            const email = document.getElementById('email').value || 'EMAIL KAMU';
+            const telepon = document.getElementById('telepon').value || 'NOMOR TELEPON KAMU';
+            const website = document.getElementById('website').value || 'WEBSITE KAMU';
+            const profile = document.getElementById('profile').value || 'PROFILE KAMU';
+            
+            let educationHTML = '';
+            document.querySelectorAll('#education-container .loop-item').forEach((item, i) => {
+                const inputs = item.querySelectorAll('input');
+                if (inputs.length >= 4) {
+                    educationHTML += `
+                        <p style="margin: 4px 0;"><strong>${inputs[0].value || 'NAMA SEKOLAH ' + (i+1)}</strong> {${inputs[1].value || ''}}</p>
+                        <p style="margin-left: 10px; font-size: 10px;">${t['label-major']}: ${inputs[2].value || ''}</p>
+                        <p style="margin-left: 10px; font-size: 10px;">${inputs[3].value || ''}</p>
+                    `;
                 }
             });
             
-            // Update input placeholders specifically
-            document.getElementById('jurusan').placeholder = t.ph_major;
-            document.getElementById('nama').placeholder = t.lbl_name;
-            document.getElementById('email').placeholder = t.lbl_email;
-            document.getElementById('phone').placeholder = t.lbl_phone;
-            document.getElementById('web').placeholder = t.lbl_web;
-            document.getElementById('profile').placeholder = t.ph_activity;
-        }
-
-        function t(key) {
-            return translations[previewLang][key] || translations['id'][key] || key;
-        }
-
-        function tDownload(key, lang) {
-            return translations[lang][key] || translations['id'][key] || key;
-        }
-
-        // ==================== CORE FUNCTIONS ====================
-        function submitName() {
-            let name = document.getElementById('initial-name').value.trim();
-            if (!name) name = "NAMA KAMU";
+            let certHTML = '';
+            document.querySelectorAll('#certification-container .loop-item input').forEach((input) => { if (input.value) certHTML += `<li>${input.value}</li>`; });
             
-            document.getElementById('welcome-name').textContent = name;
-            document.getElementById('nama').value = name;
-            
-            document.getElementById('page1').style.display = 'none';
-            document.getElementById('page2').style.display = 'block';
-            
-            addEducation();
-            updateFormLabels();
-            updatePreview();
-        }
-
-        // ==================== ADD FUNCTIONS ====================
-        function addEducation() {
-            if (eduCount >= MAX_EDU) return alert(t('alert_edu'));
-            eduCount++;
-            const t = translations[previewLang];
-            
-            const container = document.getElementById('education-container');
-            const div = document.createElement('div');
-            div.className = 'entry';
-            div.innerHTML = `
-                <input type="text" class="edu-school" placeholder="${t.ph_school}" oninput="updatePreview()">
-                <input type="text" class="edu-date" placeholder="${t.ph_date}" oninput="updatePreview()">
-                <input type="text" class="edu-major" placeholder="${t.ph_major}" oninput="updatePreview()">
-                <textarea class="edu-akt" rows="2" placeholder="${t.ph_activity}" oninput="updatePreview()"></textarea>
-                <button class="remove" onclick="this.parentElement.remove(); eduCount--; updatePreview()">×</button>
-            `;
-            container.appendChild(div);
-            updatePreview();
-        }
-
-        function addCertification() {
-            if (certCount >= MAX_CERT) return alert(t('alert_cert'));
-            certCount++;
-            const t = translations[previewLang];
-            
-            const container = document.getElementById('cert-container');
-            const div = document.createElement('div');
-            div.className = 'entry';
-            div.innerHTML = `
-                <input type="text" class="cert-name" placeholder="${t.ph_cert}" oninput="updatePreview()">
-                <button class="remove" onclick="this.parentElement.remove(); certCount--; updatePreview()">×</button>
-            `;
-            container.appendChild(div);
-            updatePreview();
-        }
-
-        function addExperience() {
-            if (expCount >= MAX_EXP) return alert(t('alert_exp'));
-            expCount++;
-            const t = translations[previewLang];
-            
-            const container = document.getElementById('experience-container');
-            const div = document.createElement('div');
-            div.className = 'entry';
-            div.innerHTML = `
-                <input type="text" class="exp-company" placeholder="${t.ph_company}" oninput="updatePreview()">
-                <input type="text" class="exp-date" placeholder="${t.ph_duration}" oninput="updatePreview()">
-                <input type="text" class="exp-position" placeholder="${t.ph_position}" oninput="updatePreview()">
-                <textarea class="exp-akt" rows="2" placeholder="${t.ph_activity}" oninput="updatePreview()"></textarea>
-                <button class="remove" onclick="this.parentElement.remove(); expCount--; updatePreview()">×</button>
-            `;
-            container.appendChild(div);
-            updatePreview();
-        }
-
-        function addProject() {
-            if (projCount >= MAX_PROJ) return alert(t('alert_proj'));
-            projCount++;
-            const t = translations[previewLang];
-            
-            const container = document.getElementById('project-container');
-            const div = document.createElement('div');
-            div.className = 'entry';
-            div.innerHTML = `
-                <input type="text" class="proj-name" placeholder="${t.ph_proj_name}" oninput="updatePreview()">
-                <input type="text" class="proj-date" placeholder="${t.ph_duration}" oninput="updatePreview()">
-                <input type="text" class="proj-position" placeholder="${t.ph_position}" oninput="updatePreview()">
-                <textarea class="proj-akt" rows="2" placeholder="${t.ph_activity}" oninput="updatePreview()"></textarea>
-                <button class="remove" onclick="this.parentElement.remove(); projCount--; updatePreview()">×</button>
-            `;
-            container.appendChild(div);
-            updatePreview();
-        }
-
-        function addOrganization() {
-            if (orgCount >= MAX_ORG) return alert(t('alert_org'));
-            orgCount++;
-            const t = translations[previewLang];
-            
-            const container = document.getElementById('org-container');
-            const div = document.createElement('div');
-            div.className = 'entry';
-            div.innerHTML = `
-                <input type="text" class="org-name" placeholder="${t.ph_org_name}" oninput="updatePreview()">
-                <input type="text" class="org-date" placeholder="${t.ph_duration}" oninput="updatePreview()">
-                <input type="text" class="org-position" placeholder="${t.ph_position}" oninput="updatePreview()">
-                <textarea class="org-akt" rows="2" placeholder="${t.ph_activity}" oninput="updatePreview()"></textarea>
-                <button class="remove" onclick="this.parentElement.remove(); orgCount--; updatePreview()">×</button>
-            `;
-            container.appendChild(div);
-            updatePreview();
-        }
-
-        function addSoftSkill() {
-            if (softCount >= MAX_SOFT) return alert(t('alert_soft'));
-            softCount++;
-            const t = translations[previewLang];
-            
-            const container = document.getElementById('soft-container');
-            const div = document.createElement('div');
-            div.className = 'entry';
-            div.innerHTML = `
-                <input type="text" class="soft-skill" placeholder="${t.ph_skill}" oninput="updatePreview()">
-                <button class="remove" onclick="this.parentElement.remove(); softCount--; updatePreview()">×</button>
-            `;
-            container.appendChild(div);
-            updatePreview();
-        }
-
-        function addHardSkill() {
-            if (hardCount >= MAX_HARD) return alert(t('alert_hard'));
-            hardCount++;
-            const t = translations[previewLang];
-            
-            const container = document.getElementById('hard-container');
-            const div = document.createElement('div');
-            div.className = 'entry';
-            div.innerHTML = `
-                <input type="text" class="hard-skill" placeholder="${t.ph_skill}" oninput="updatePreview()">
-                <button class="remove" onclick="this.parentElement.remove(); hardCount--; updatePreview()">×</button>
-            `;
-            container.appendChild(div);
-            updatePreview();
-        }
-
-        function addLanguage() {
-            if (langCount >= MAX_LANG) return alert(t('alert_lang'));
-            langCount++;
-            const t = translations[previewLang];
-            
-            const container = document.getElementById('lang-container');
-            const div = document.createElement('div');
-            div.className = 'entry';
-            div.innerHTML = `
-                <input type="text" class="lang-name" placeholder="${t.ph_language}" oninput="updatePreview()">
-                <button class="remove" onclick="this.parentElement.remove(); langCount--; updatePreview()">×</button>
-            `;
-            container.appendChild(div);
-            updatePreview();
-        }
-
-        // ==================== UPDATE PREVIEW ====================
-        function updatePreview() {
-            const preview = document.getElementById('cv-preview');
-            const t = translations[previewLang];
-            
-            // Apply Japanese font if needed
-            preview.classList.toggle('jp-font', previewLang === 'jp');
-            
-            let name = document.getElementById('nama').value || "NAMA KAMU";
-            let jurusan = document.getElementById('jurusan').value || "JURUSAN KAMU";
-            let email = document.getElementById('email').value || "EMAIL KAMU";
-            let phone = document.getElementById('phone').value || "NOMOR TELEPON KAMU";
-            let web = document.getElementById('web').value || "WEBSITE KAMU";
-            let profile = document.getElementById('profile').value || "PROFILE KAMU";
-            
-            // EDUCATION
-            let eduHTML = '';
-            document.querySelectorAll('#education-container .entry').forEach(entry => {
-                const school = entry.querySelector('.edu-school').value || '';
-                if (!school) return;
-                const date = entry.querySelector('.edu-date').value || '';
-                const major = entry.querySelector('.edu-major').value || '';
-                const akt = entry.querySelector('.edu-akt').value || '';
-                eduHTML += `
-                    <div class="entry">
-                        <strong>${school}</strong> <span class="right">${date}</span><br>
-                        ${t.lbl_major_field}: ${major}<br>
-                        ${akt ? `<p>${akt.replace(/\n/g, '<br>')}</p>` : ''}
-                    </div>`;
-            });
-            
-            // CERT
-            let certHTML = '<ul>';
-            document.querySelectorAll('#cert-container .entry input').forEach(inp => {
-                if (inp.value) certHTML += `<li>${inp.value}</li>`;
-            });
-            certHTML += '</ul>';
-            
-            // EXPERIENCE
             let expHTML = '';
-            document.querySelectorAll('#experience-container .entry').forEach(entry => {
-                const company = entry.querySelector('.exp-company').value || '';
-                if (!company) return;
-                const date = entry.querySelector('.exp-date').value || '';
-                const pos = entry.querySelector('.exp-position').value || '';
-                const akt = entry.querySelector('.exp-akt').value || '';
-                expHTML += `
-                    <div class="entry">
-                        <strong>${company}</strong> <span class="right">${date}</span><br>
-                        ${t.lbl_position}: ${pos}<br>
-                        ${akt ? `<p>${akt.replace(/\n/g, '<br>')}</p>` : ''}
-                    </div>`;
+            document.querySelectorAll('#experience-container .loop-item').forEach((item, i) => {
+                const inputs = item.querySelectorAll('input');
+                if (inputs.length >= 4) {
+                    expHTML += `
+                        <p style="margin: 4px 0;"><strong>${inputs[0].value || 'NAMA PT ' + (i+1)}</strong> {${inputs[1].value || ''}}</p>
+                        <p style="margin-left: 10px; font-size: 10px;">${t['label-position']}: ${inputs[2].value || ''}</p>
+                        <p style="margin-left: 10px; font-size: 10px;">${inputs[3].value || ''}</p>
+                    `;
+                }
             });
             
-            // PROJECT
-            let projHTML = '';
-            document.querySelectorAll('#project-container .entry').forEach(entry => {
-                const name = entry.querySelector('.proj-name').value || '';
-                if (!name) return;
-                const date = entry.querySelector('.proj-date').value || '';
-                const pos = entry.querySelector('.proj-position').value || '';
-                const akt = entry.querySelector('.proj-akt').value || '';
-                projHTML += `
-                    <div class="entry">
-                        <strong>${name}</strong> <span class="right">${date}</span><br>
-                        ${t.lbl_position}: ${pos}<br>
-                        ${akt ? `<p>${akt.replace(/\n/g, '<br>')}</p>` : ''}
-                    </div>`;
+            let projectHTML = '';
+            document.querySelectorAll('#project-container .loop-item').forEach((item, i) => {
+                const inputs = item.querySelectorAll('input');
+                if (inputs.length >= 4) {
+                    projectHTML += `
+                        <p style="margin: 4px 0;"><strong>${inputs[0].value || 'PROJECT ' + (i+1)}</strong> {${inputs[1].value || ''}}</p>
+                        <p style="margin-left: 10px; font-size: 10px;">${t['label-position']}: ${inputs[2].value || ''}</p>
+                        <p style="margin-left: 10px; font-size: 10px;">${inputs[3].value || ''}</p>
+                    `;
+                }
             });
             
-            // ORGANIZATION
             let orgHTML = '';
-            document.querySelectorAll('#org-container .entry').forEach(entry => {
-                const name = entry.querySelector('.org-name').value || '';
-                if (!name) return;
-                const date = entry.querySelector('.org-date').value || '';
-                const pos = entry.querySelector('.org-position').value || '';
-                const akt = entry.querySelector('.org-akt').value || '';
-                orgHTML += `
-                    <div class="entry">
-                        <strong>${name}</strong> <span class="right">${date}</span><br>
-                        ${t.lbl_division}: ${pos}<br>
-                        ${akt ? `<p>${akt.replace(/\n/g, '<br>')}</p>` : ''}
-                    </div>`;
+            document.querySelectorAll('#organization-container .loop-item').forEach((item, i) => {
+                const inputs = item.querySelectorAll('input');
+                if (inputs.length >= 4) {
+                    orgHTML += `
+                        <p style="margin: 4px 0;"><strong>${inputs[0].value || 'ORGANISASI ' + (i+1)}</strong> {${inputs[1].value || ''}}</p>
+                        <p style="margin-left: 10px; font-size: 10px;">${t['label-division']}: ${inputs[2].value || ''}</p>
+                        <p style="margin-left: 10px; font-size: 10px;">${inputs[3].value || ''}</p>
+                    `;
+                }
             });
             
-            // SOFT SKILLS
-            let softList = '';
-            document.querySelectorAll('#soft-container .entry input').forEach(inp => {
-                if (inp.value) softList += `<li>${inp.value}</li>`;
-            });
+            let softSkills = []; document.querySelectorAll('#softskill-container input').forEach(input => { if (input.value) softSkills.push(input.value); });
+            let hardSkills = []; document.querySelectorAll('#hardskill-container input').forEach(input => { if (input.value) hardSkills.push(input.value); });
+            let languages = []; document.querySelectorAll('#language-container input').forEach(input => { if (input.value) languages.push(input.value); });
             
-            // HARD SKILLS
-            let hardList = '';
-            document.querySelectorAll('#hard-container .entry input').forEach(inp => {
-                if (inp.value) hardList += `<li>${inp.value}</li>`;
-            });
-            
-            // LANGUAGES
-            let langList = '';
-            let langIndex = 1;
-            document.querySelectorAll('#lang-container .entry input').forEach(inp => {
-                if (inp.value) langList += `${langIndex++}. ${inp.value}<br>`;
-            });
-            
-            // Build preview HTML
-            let fullHTML = `
-                <h1>${t.cv_title}</h1>
-                <h2>${jurusan}</h2>
-                <div class="name">${name}</div>
-                <div class="contacts">
-                    Email: ${email} | Phone: ${phone} | Web: ${web}
+            preview.innerHTML = `
+                <div style="text-align: center; margin-bottom: 15px;">
+                    <h1 style="font-size: 18px; font-weight: bold; margin: 0;">${nama.toUpperCase()}</h1>
+                    <p style="font-size: 12px; color: #666; margin: 4px 0;">${jurusan}</p>
+                    <p style="font-size: 10px; color: #888; margin: 2px 0;">${t['label-email']}: ${email} | ${t['label-phone']}: ${telepon}</p>
+                    <p style="font-size: 10px; color: #888; margin: 2px 0;">${t['label-web']}: ${website}</p>
                 </div>
-                <hr>
-                <h3>${t.lbl_profile_preview}</h3>
-                <p>${profile}</p>
-                <hr>
-                <h3>${t.lbl_education}</h3>
-                ${eduHTML}
-                <hr>
-                <h3>${t.lbl_cert}</h3>
-                ${certHTML}
-                <hr>
-                <h3>${t.lbl_experience}</h3>
-                ${expHTML}
-                <hr>
-                <h3>${t.lbl_project}</h3>
-                ${projHTML}
-                <hr>
-                <h3>${t.lbl_org}</h3>
-                ${orgHTML}
-                <hr>
-                <h3>${t.lbl_skill}</h3>
-                <div class="skills-grid">
-                    <div>
-                        <strong>${t.lbl_soft}</strong>
-                        <ul>${softList}</ul>
-                    </div>
-                    <div>
-                        <strong>${t.lbl_hard}</strong>
-                        <ul>${hardList}</ul>
-                    </div>
-                </div>
-                <hr>
-                <h3>${t.lbl_languages}</h3>
-                <p>${langList}</p>
+                <h2>${t['profile-summary']}</h2><p>${profile}</p>
+                <h2>${t['edu-title']}</h2>${educationHTML || '<p style="color: #999;">No education added</p>'}
+                ${certHTML ? `<h2>Certification</h2><ul>${certHTML}</ul>` : ''}
+                <h2>${t['exp-title']}</h2>${expHTML || '<p style="color: #999;">No experience added</p>'}
+                <h2>${t['projects'].toUpperCase()}</h2>${projectHTML || '<p style="color: #999;">No projects added</p>'}
+                <h2>${t['organization'].toUpperCase()}</h2>${orgHTML || '<p style="color: #999;">No organization added</p>'}
+                <h2>${t['skill']}</h2>
+                <p><strong>${t['soft-skill-title']}:</strong> ${softSkills.join(', ') || 'None'}</p>
+                <p><strong>${t['hard-skill-title']}:</strong> ${hardSkills.join(', ') || 'None'}</p>
+                <h2>${t['languages'].toUpperCase()}</h2>${languages.length ? languages.map((l, i) => `<p>${i+1}. ${l}</p>`).join('') : '<p style="color: #999;">No languages added</p>'}
             `;
-            
-            preview.innerHTML = fullHTML;
         }
-
-        // ==================== DOWNLOAD FUNCTION ====================
-        function downloadCV(lang) {
-            let name = document.getElementById('nama').value.trim() || "NAMA_KAMU";
-            const langNames = { id: 'Indonesia', en: 'English', jp: 'Japanese' };
-            let filename = `CV_${name.replace(/ /g, '_')}_${langNames[lang]}.doc`;
-            
-            const t = translations[lang];
-            
-            // Ambil semua data
-            let jurusan = document.getElementById('jurusan').value || "";
-            let email = document.getElementById('email').value || "";
-            let phone = document.getElementById('phone').value || "";
-            let web = document.getElementById('web').value || "";
-            let profile = document.getElementById('profile').value || "";
-            
-            let eduHTML = '', certHTML = '<ul>', expHTML = '', projHTML = '', orgHTML = '';
-            let softList = '', hardList = '', langList = '';
-            let langIndex = 1;
-            
-            // Education
-            document.querySelectorAll('#education-container .entry').forEach(e => {
-                const s = e.querySelector('.edu-school').value || '';
-                if (!s) return;
-                const d = e.querySelector('.edu-date').value || '';
-                const m = e.querySelector('.edu-major').value || '';
-                const a = e.querySelector('.edu-akt').value || '';
-                eduHTML += `<div style="margin-bottom:15px;"><strong>${s}</strong> <span style="float:right;font-weight:bold;">${d}</span><br>${t.lbl_major_field}: ${m}<br>${a.replace(/\n/g,'<br>')}</div>`;
-            });
-            
-            // Cert
-            document.querySelectorAll('#cert-container input').forEach(i => { if(i.value) certHTML += `<li>${i.value}</li>`; });
-            certHTML += '</ul>';
-            
-            // Experience
-            document.querySelectorAll('#experience-container .entry').forEach(e => {
-                const c = e.querySelector('.exp-company').value || '';
-                if (!c) return;
-                const d = e.querySelector('.exp-date').value || '';
-                const p = e.querySelector('.exp-position').value || '';
-                const a = e.querySelector('.exp-akt').value || '';
-                expHTML += `<div style="margin-bottom:15px;"><strong>${c}</strong> <span style="float:right;font-weight:bold;">${d}</span><br>${t.lbl_position}: ${p}<br>${a.replace(/\n/g,'<br>')}</div>`;
-            });
-            
-            // Project
-            document.querySelectorAll('#project-container .entry').forEach(e => {
-                const n = e.querySelector('.proj-name').value || '';
-                if (!n) return;
-                const d = e.querySelector('.proj-date').value || '';
-                const p = e.querySelector('.proj-position').value || '';
-                const a = e.querySelector('.proj-akt').value || '';
-                projHTML += `<div style="margin-bottom:15px;"><strong>${n}</strong> <span style="float:right;font-weight:bold;">${d}</span><br>${t.lbl_position}: ${p}<br>${a.replace(/\n/g,'<br>')}</div>`;
-            });
-            
-            // Organization
-            document.querySelectorAll('#org-container .entry').forEach(e => {
-                const n = e.querySelector('.org-name').value || '';
-                if (!n) return;
-                const d = e.querySelector('.org-date').value || '';
-                const p = e.querySelector('.org-position').value || '';
-                const a = e.querySelector('.org-akt').value || '';
-                orgHTML += `<div style="margin-bottom:15px;"><strong>${n}</strong> <span style="float:right;font-weight:bold;">${d}</span><br>${t.lbl_division}: ${p}<br>${a.replace(/\n/g,'<br>')}</div>`;
-            });
-            
-            // Skills & Lang
-            document.querySelectorAll('#soft-container input').forEach(i => { if(i.value) softList += `<li>${i.value}</li>`; });
-            document.querySelectorAll('#hard-container input').forEach(i => { if(i.value) hardList += `<li>${i.value}</li>`; });
-            document.querySelectorAll('#lang-container input').forEach(i => { if(i.value) langList += `${langIndex++}. ${i.value}<br>`; });
-            
-            // Font setting for Japanese
-            const fontFamily = lang === 'jp' ? "'Noto Sans JP', 'MS Gothic', Arial, sans-serif" : "Arial, sans-serif";
-            
-            const docHTML = `<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>CV ${name}</title>
-    <style>
-        body {font-family: ${fontFamily}; margin: 40px; line-height: 1.6;}
-        h1 {text-align:center; font-size:28px; color:#0066cc;}
-        h2 {text-align:center; font-size:18px;}
-        .name {font-size:26px; font-weight:bold; text-align:center; color:#0066cc; margin:15px 0;}
-        .contacts {text-align:center; margin:20px 0;}
-        hr {border-top:3px solid #0066cc; margin:25px 0;}
-        h3 {color:#0066cc; border-bottom:2px solid #0066cc; padding-bottom:5px;}
-        .right {float:right; font-weight:bold; color:#0066cc;}
-        ul {padding-left:20px;}
-        .skills-grid {display:grid; grid-template-columns:1fr 1fr; gap:30px;}
-    </style>
-</head>
-<body>
-    <h1>${t.cv_title}</h1>
-    <h2>${jurusan}</h2>
-    <div class="name">${name}</div>
-    <div class="contacts">Email: ${email} | Phone: ${phone} | Web: ${web}</div>
-    <hr>
-    <h3>${t.lbl_profile_preview}</h3>
-    <p>${profile}</p>
-    <hr>
-    <h3>${t.lbl_education}</h3>
-    ${eduHTML}
-    <hr>
-    <h3>${t.lbl_cert}</h3>
-    ${certHTML}
-    <hr>
-    <h3>${t.lbl_experience}</h3>
-    ${expHTML}
-    <hr>
-    <h3>${t.lbl_project}</h3>
-    ${projHTML}
-    <hr>
-    <h3>${t.lbl_org}</h3>
-    ${orgHTML}
-    <hr>
-    <h3>${t.lbl_skill}</h3>
-    <div class="skills-grid">
-        <div><strong>${t.lbl_soft}</strong><ul>${softList}</ul></div>
-        <div><strong>${t.lbl_hard}</strong><ul>${hardList}</ul></div>
-    </div>
-    <hr>
-    <h3>${t.lbl_languages}</h3>
-    <p>${langList}</p>
-</body>
-</html>`;
-            
-            const blob = new Blob([docHTML], { type: 'application/msword' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            
-            alert(`${t.download_success}`);
+        
+        // ==================== FUNGSI DOWNLOAD WORD (FIXED) ====================
+        async function downloadWord(lang) {
+            try {
+                const { Document, Packer, Paragraph, TextRun, AlignmentType, HeadingLevel, BorderStyle } = docx;
+                const t = translations[lang];
+                
+                const getValue = (id) => document.getElementById(id)?.value || '';
+                const nama = getValue('nama') || 'NAMA KAMU';
+                const jurusan = getValue('jurusan') || 'JURUSAN KAMU';
+                const email = getValue('email') || 'EMAIL KAMU';
+                const telepon = getValue('telepon') || 'NOMOR TELEPON KAMU';
+                const website = getValue('website') || 'WEBSITE KAMU';
+                const profile = getValue('profile') || 'PROFILE KAMU';
+                
+                const children = [];
+                
+                // Header
+                children.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: nama.toUpperCase(), bold: true, size: 48 })] }));
+                children.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: jurusan, size: 24, color: '666666' })] }));
+                children.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: `${t['label-email']} ${email} | ${t['label-phone']} ${telepon}`, size: 20, color: '888888' })] }));
+                children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 300 }, children: [new TextRun({ text: `${t['label-web']} ${website}`, size: 20, color: '888888' })] }));
+                
+                // Profile
+                children.push(new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: '333333' } }, children: [new TextRun({ text: t['profile-summary'], bold: true, size: 24 })] }));
+                children.push(new Paragraph({ text: profile, spacing: { after: 200 } }));
+                
+                // Education
+                children.push(new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: '333333' } }, children: [new TextRun({ text: t['edu-title'], bold: true, size: 24 })] }));
+                document.querySelectorAll('#education-container .loop-item').forEach((item) => {
+                    const inputs = item.querySelectorAll('input');
+                    if (inputs.length >= 4) {
+                        children.push(new Paragraph({ children: [new TextRun({ text: inputs[0].value || '', bold: true }), new TextRun({ text: ` {${inputs[1].value || ''}}` })] }));
+                        if (inputs[2].value) children.push(new Paragraph({ text: `${t['label-major']}: ${inputs[2].value}`, indent: { left: 200 } }));
+                        if (inputs[3].value) children.push(new Paragraph({ text: inputs[3].value, indent: { left: 200 }, spacing: { after: 100 } }));
+                    }
+                });
+                
+                // Certifications
+                const certs = []; document.querySelectorAll('#certification-container .loop-item input').forEach(input => { if (input.value) certs.push(input.value); });
+                if (certs.length > 0) {
+                    children.push(new Paragraph({ spacing: { before: 200 }, children: [new TextRun({ text: 'Certification & Training:', bold: true })] }));
+                    certs.forEach(cert => children.push(new Paragraph({ text: `• ${cert}` })));
+                }
+                
+                // Experience
+                children.push(new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: '333333' } }, spacing: { before: 200 }, children: [new TextRun({ text: t['exp-title'], bold: true, size: 24 })] }));
+                document.querySelectorAll('#experience-container .loop-item').forEach((item) => {
+                    const inputs = item.querySelectorAll('input');
+                    if (inputs.length >= 4) {
+                        children.push(new Paragraph({ children: [new TextRun({ text: inputs[0].value || '', bold: true }), new TextRun({ text: ` {${inputs[1].value || ''}}` })] }));
+                        if (inputs[2].value) children.push(new Paragraph({ text: `${t['label-position']}: ${inputs[2].value}`, indent: { left: 200 } }));
+                        if (inputs[3].value) children.push(new Paragraph({ text: inputs[3].value, indent: { left: 200 }, spacing: { after: 100 } }));
+                    }
+                });
+                
+                // Projects
+                children.push(new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: '333333' } }, spacing: { before: 200 }, children: [new TextRun({ text: t['projects'].toUpperCase(), bold: true, size: 24 })] }));
+                document.querySelectorAll('#project-container .loop-item').forEach((item) => {
+                    const inputs = item.querySelectorAll('input');
+                    if (inputs.length >= 4) {
+                        children.push(new Paragraph({ children: [new TextRun({ text: inputs[0].value || '', bold: true }), new TextRun({ text: ` {${inputs[1].value || ''}}` })] }));
+                        if (inputs[2].value) children.push(new Paragraph({ text: `${t['label-position']}: ${inputs[2].value}`, indent: { left: 200 } }));
+                        if (inputs[3].value) children.push(new Paragraph({ text: inputs[3].value, indent: { left: 200 }, spacing: { after: 100 } }));
+                    }
+                });
+                
+                // Organization
+                children.push(new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: '333333' } }, spacing: { before: 200 }, children: [new TextRun({ text: t['organization'].toUpperCase(), bold: true, size: 24 })] }));
+                document.querySelectorAll('#organization-container .loop-item').forEach((item) => {
+                    const inputs = item.querySelectorAll('input');
+                    if (inputs.length >= 4) {
+                        children.push(new Paragraph({ children: [new TextRun({ text: inputs[0].value || '', bold: true }), new TextRun({ text: ` {${inputs[1].value || ''}}` })] }));
+                        if (inputs[2].value) children.push(new Paragraph({ text: `${t['label-division']}: ${inputs[2].value}`, indent: { left: 200 } }));
+                        if (inputs[3].value) children.push(new Paragraph({ text: inputs[3].value, indent: { left: 200 }, spacing: { after: 100 } }));
+                    }
+                });
+                
+                // Skills
+                children.push(new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: '333333' } }, spacing: { before: 200 }, children: [new TextRun({ text: t['skill'], bold: true, size: 24 })] }));
+                const softSkills = []; document.querySelectorAll('#softskill-container input').forEach(input => { if (input.value) softSkills.push(input.value); });
+                const hardSkills = []; document.querySelectorAll('#hardskill-container input').forEach(input => { if (input.value) hardSkills.push(input.value); });
+                
+                children.push(new Paragraph({ children: [new TextRun({ text: t['soft-skill-title'], bold: true })] }));
+                if (softSkills.length > 0) children.push(new Paragraph({ text: softSkills.map(s => `• ${s}`).join('   ') }));
+                children.push(new Paragraph({ spacing: { before: 100 }, children: [new TextRun({ text: t['hard-skill-title'], bold: true })] }));
+                if (hardSkills.length > 0) children.push(new Paragraph({ text: hardSkills.map(s => `• ${s}`).join('   ') }));
+                
+                // Languages
+                children.push(new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: '333333' } }, spacing: { before: 200 }, children: [new TextRun({ text: t['languages'].toUpperCase(), bold: true, size: 24 })] }));
+                const languages = []; document.querySelectorAll('#language-container input').forEach(input => { if (input.value) languages.push(input.value); });
+                languages.forEach((lang, i) => children.push(new Paragraph({ text: `${i+1}. ${lang}` })));
+                
+                const doc = new Document({ sections: [{ properties: {}, children }] });
+                const blob = await Packer.toBlob(doc);
+                const langSuffix = { id: 'Indonesia', en: 'English', jp: 'Japanese', de: 'German' };
+                saveAs(blob, `CV_${nama.replace(/\s+/g, '_')}_${langSuffix[lang]}.docx`);
+                
+            } catch (error) {
+                console.error("Error generating document:", error);
+                alert("Terjadi kesalahan saat membuat dokumen. Silakan coba lagi.");
+            }
         }
-
-        // Inisialisasi
-        window.onload = function() {
-            addSoftSkill();
-            addHardSkill();
-            addLanguage();
-            updateFormLabels();
-        };
+        
+        window.downloadWord = downloadWord;
+        
+        // ==================== INISIALISASI ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            addEducation(); addEducation(); 
+            addCertification();
+            addExperience(); addExperience(); 
+            addProject(); 
+            addOrganization();
+            addSoftSkill(); addSoftSkill(); addSoftSkill(); 
+            addHardSkill(); addHardSkill(); addHardSkill(); 
+            addLanguage(); addLanguage();
+            
+            document.querySelectorAll('.input-field').forEach(input => input.addEventListener('input', updatePreview));
+            updatePreview();
+        });
     </script>
 </body>
 </html>
