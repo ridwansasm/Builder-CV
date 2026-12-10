@@ -407,7 +407,7 @@
                                 </div>
                                 <div class="md:col-span-2">
                                     <label class="block text-sm text-gray-400 mb-1" data-translate="profile">Profile Summary</label>
-                                    <textarea class="input-field" id="profile" rows="4" placeholder="PROFILE KAMU"></textarea>
+                                    <textarea class="input-field" id="profile" rows="4" placeholder="PROFILE KAMU" oninput="updatePreview()"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -670,11 +670,11 @@
         });
         
         // ==================== FUNGSI LOOP INPUT ====================
-        function addEducation() { if (educationCount >= 8) return; educationCount++; document.getElementById('education-container').insertAdjacentHTML('beforeend', `<div class="loop-item" id="education-${educationCount}"><button class="btn-remove" onclick="removeItem('education-${educationCount}')">×</button><div class="grid grid-cols-1 md:grid-cols-2 gap-2"><input type="text" class="input-field" placeholder="NAMA SEKOLAH ${educationCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="TANGGAL SEKOLAH ${educationCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="JURUSAN KAMU ${educationCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="AKTIFITAS SEKOLAH ${educationCount}" onchange="updatePreview()"></div></div>`); }
+        function addEducation() { if (educationCount >= 8) return; educationCount++; document.getElementById('education-container').insertAdjacentHTML('beforeend', `<div class="loop-item" id="education-${educationCount}"><button class="btn-remove" onclick="removeItem('education-${educationCount}')">×</button><div class="grid grid-cols-1 md:grid-cols-2 gap-2"><input type="text" class="input-field" placeholder="NAMA SEKOLAH ${educationCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="TANGGAL SEKOLAH ${educationCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="JURUSAN KAMU ${educationCount}" onchange="updatePreview()"><textarea class="input-field" rows="3" placeholder="AKTIFITAS SEKOLAH ${educationCount}" oninput="updatePreview()"></textarea></div></div>`); }
         function addCertification() { if (certificationCount >= 50) return; certificationCount++; document.getElementById('certification-container').insertAdjacentHTML('beforeend', `<div class="loop-item" id="certification-${certificationCount}"><button class="btn-remove" onclick="removeItem('certification-${certificationCount}')">×</button><input type="text" class="input-field" placeholder="SERTIFIKASI ${certificationCount}" onchange="updatePreview()"></div>`); }
-        function addExperience() { if (experienceCount >= 50) return; experienceCount++; document.getElementById('experience-container').insertAdjacentHTML('beforeend', `<div class="loop-item" id="experience-${experienceCount}"><button class="btn-remove" onclick="removeItem('experience-${experienceCount}')">×</button><div class="grid grid-cols-1 md:grid-cols-2 gap-2"><input type="text" class="input-field" placeholder="NAMA PT ${experienceCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="LAMA KERJA ${experienceCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="POSISI ${experienceCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="AKTIFITAS KERJA ${experienceCount}" onchange="updatePreview()"></div></div>`); }
-        function addProject() { if (projectCount >= 50) return; projectCount++; document.getElementById('project-container').insertAdjacentHTML('beforeend', `<div class="loop-item" id="project-${projectCount}"><button class="btn-remove" onclick="removeItem('project-${projectCount}')">×</button><div class="grid grid-cols-1 md:grid-cols-2 gap-2"><input type="text" class="input-field" placeholder="PROJECT ${projectCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="LAMA PROJECT ${projectCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="POSISI PROJECT ${projectCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="AKTIFITAS PROJECT ${projectCount}" onchange="updatePreview()"></div></div>`); }
-        function addOrganization() { if (organizationCount >= 50) return; organizationCount++; document.getElementById('organization-container').insertAdjacentHTML('beforeend', `<div class="loop-item" id="organization-${organizationCount}"><button class="btn-remove" onclick="removeItem('organization-${organizationCount}')">×</button><div class="grid grid-cols-1 md:grid-cols-2 gap-2"><input type="text" class="input-field" placeholder="ORGANISASI ${organizationCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="LAMA ORGANISASI ${organizationCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="POSISI ORGANISASI ${organizationCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="AKTIFITAS ORGANISASI ${organizationCount}" onchange="updatePreview()"></div></div>`); }
+        function addExperience() { if (experienceCount >= 50) return; experienceCount++; document.getElementById('experience-container').insertAdjacentHTML('beforeend', `<div class="loop-item" id="experience-${experienceCount}"><button class="btn-remove" onclick="removeItem('experience-${experienceCount}')">×</button><div class="grid grid-cols-1 md:grid-cols-2 gap-2"><input type="text" class="input-field" placeholder="NAMA PT ${experienceCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="LAMA KERJA ${experienceCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="POSISI ${experienceCount}" onchange="updatePreview()"><textarea class="input-field" rows="3" placeholder="AKTIFITAS KERJA ${experienceCount}" oninput="updatePreview()"></textarea></div></div>`); }
+        function addProject() { if (projectCount >= 50) return; projectCount++; document.getElementById('project-container').insertAdjacentHTML('beforeend', `<div class="loop-item" id="project-${projectCount}"><button class="btn-remove" onclick="removeItem('project-${projectCount}')">×</button><div class="grid grid-cols-1 md:grid-cols-2 gap-2"><input type="text" class="input-field" placeholder="PROJECT ${projectCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="LAMA PROJECT ${projectCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="POSISI PROJECT ${projectCount}" onchange="updatePreview()"><textarea class="input-field" rows="3" placeholder="AKTIFITAS PROJECT ${projectCount}" oninput="updatePreview()"></textarea></div></div>`); }
+        function addOrganization() { if (organizationCount >= 50) return; organizationCount++; document.getElementById('organization-container').insertAdjacentHTML('beforeend', `<div class="loop-item" id="organization-${organizationCount}"><button class="btn-remove" onclick="removeItem('organization-${organizationCount}')">×</button><div class="grid grid-cols-1 md:grid-cols-2 gap-2"><input type="text" class="input-field" placeholder="ORGANISASI ${organizationCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="LAMA ORGANISASI ${organizationCount}" onchange="updatePreview()"><input type="text" class="input-field" placeholder="POSISI ORGANISASI ${organizationCount}" onchange="updatePreview()"><textarea class="input-field" rows="3" placeholder="AKTIFITAS ORGANISASI ${organizationCount}" oninput="updatePreview()"></textarea></div></div>`); }
         function addSoftSkill() { if (softSkillCount >= 60) return; softSkillCount++; document.getElementById('softskill-container').insertAdjacentHTML('beforeend', `<div class="relative" id="softskill-${softSkillCount}"><input type="text" class="input-field pr-8" placeholder="SOFT SKILL ${softSkillCount}" onchange="updatePreview()"><button class="btn-remove" style="top: 50%; transform: translateY(-50%); right: 4px; width: 20px; height: 20px; font-size: 10px;" onclick="removeItem('softskill-${softSkillCount}')">×</button></div>`); }
         function addHardSkill() { if (hardSkillCount >= 60) return; hardSkillCount++; document.getElementById('hardskill-container').insertAdjacentHTML('beforeend', `<div class="relative" id="hardskill-${hardSkillCount}"><input type="text" class="input-field pr-8" placeholder="HARD SKILL ${hardSkillCount}" onchange="updatePreview()"><button class="btn-remove" style="top: 50%; transform: translateY(-50%); right: 4px; width: 20px; height: 20px; font-size: 10px;" onclick="removeItem('hardskill-${hardSkillCount}')">×</button></div>`); }
         function addLanguage() { if (languageCount >= 30) return; languageCount++; document.getElementById('language-container').insertAdjacentHTML('beforeend', `<div class="relative" id="language-${languageCount}"><input type="text" class="input-field pr-8" placeholder="BAHASA ${languageCount}" onchange="updatePreview()"><button class="btn-remove" style="top: 50%; transform: translateY(-50%); right: 4px; width: 20px; height: 20px; font-size: 10px;" onclick="removeItem('language-${languageCount}')">×</button></div>`); }
@@ -692,6 +692,10 @@
             const telepon = document.getElementById('telepon').value || 'NOMOR TELEPON KAMU';
             const website = document.getElementById('website').value || 'WEBSITE KAMU';
             const profile = document.getElementById('profile').value || 'PROFILE KAMU';
+            const formatMultiline = (value) => escapeHTML(value).replace(/\\r?\\n/g, '<br>');
+            const escapeHTML = (value) => String(value).replace(/[&<>"']/g, char => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[char]));
             
             let educationHTML = '';
             document.querySelectorAll('#education-container .loop-item').forEach((item, i) => {
@@ -700,7 +704,7 @@
                     educationHTML += `
                         <p style="margin: 4px 0;"><strong>${inputs[0].value || 'NAMA SEKOLAH ' + (i+1)}</strong> {${inputs[1].value || ''}}</p>
                         <p style="margin-left: 10px; font-size: 10px;">${t['label-major']}: ${inputs[2].value || ''}</p>
-                        <p style="margin-left: 10px; font-size: 10px;">${inputs[3].value || ''}</p>
+                        <p style="margin-left: 10px; font-size: 10px;">${formatMultiline(inputs[3].value || '')}</p>
                     `;
                 }
             });
@@ -715,7 +719,7 @@
                     expHTML += `
                         <p style="margin: 4px 0;"><strong>${inputs[0].value || 'NAMA PT ' + (i+1)}</strong> {${inputs[1].value || ''}}</p>
                         <p style="margin-left: 10px; font-size: 10px;">${t['label-position']}: ${inputs[2].value || ''}</p>
-                        <p style="margin-left: 10px; font-size: 10px;">${inputs[3].value || ''}</p>
+                        <p style="margin-left: 10px; font-size: 10px;">${formatMultiline(inputs[3].value || '')}</p>
                     `;
                 }
             });
@@ -727,7 +731,7 @@
                     projectHTML += `
                         <p style="margin: 4px 0;"><strong>${inputs[0].value || 'PROJECT ' + (i+1)}</strong> {${inputs[1].value || ''}}</p>
                         <p style="margin-left: 10px; font-size: 10px;">${t['label-position']}: ${inputs[2].value || ''}</p>
-                        <p style="margin-left: 10px; font-size: 10px;">${inputs[3].value || ''}</p>
+                        <p style="margin-left: 10px; font-size: 10px;">${formatMultiline(inputs[3].value || '')}</p>
                     `;
                 }
             });
@@ -739,7 +743,7 @@
                     orgHTML += `
                         <p style="margin: 4px 0;"><strong>${inputs[0].value || 'ORGANISASI ' + (i+1)}</strong> {${inputs[1].value || ''}}</p>
                         <p style="margin-left: 10px; font-size: 10px;">${t['label-division']}: ${inputs[2].value || ''}</p>
-                        <p style="margin-left: 10px; font-size: 10px;">${inputs[3].value || ''}</p>
+                        <p style="margin-left: 10px; font-size: 10px;">${formatMultiline(inputs[3].value || '')}</p>
                     `;
                 }
             });
@@ -755,7 +759,7 @@
                     <p style="font-size: 10px; color: #888; margin: 2px 0;">${t['label-email']}: ${email} | ${t['label-phone']}: ${telepon}</p>
                     <p style="font-size: 10px; color: #888; margin: 2px 0;">${t['label-web']}: ${website}</p>
                 </div>
-                <h2>${t['profile-summary']}</h2><p>${profile}</p>
+                <h2>${t['profile-summary']}</h2><p>${formatMultiline(profile)}</p>
                 <h2>${t['edu-title']}</h2>${educationHTML || '<p style="color: #999;">No education added</p>'}
                 ${certHTML ? `<h2>Certification</h2><ul>${certHTML}</ul>` : ''}
                 <h2>${t['exp-title']}</h2>${expHTML || '<p style="color: #999;">No experience added</p>'}
@@ -783,6 +787,11 @@
                 const profile = getValue('profile') || 'PROFILE KAMU';
                 
                 const children = [];
+                const multilineRuns = (value) => String(value || '').split(/\\r?\\n/).flatMap((line, index) =>
+                    index === 0
+                        ? [new TextRun({ text: line })]
+                        : [new TextRun({ text: line, break: 1 })]
+                );
                 
                 // Header
                 children.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: nama.toUpperCase(), bold: true, size: 48 })] }));
@@ -792,7 +801,7 @@
                 
                 // Profile
                 children.push(new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: '333333' } }, children: [new TextRun({ text: t['profile-summary'], bold: true, size: 24 })] }));
-                children.push(new Paragraph({ text: profile, spacing: { after: 200 } }));
+                children.push(new Paragraph({ children: multilineRuns(profile), spacing: { after: 200 } }));
                 
                 // Education
                 children.push(new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: '333333' } }, children: [new TextRun({ text: t['edu-title'], bold: true, size: 24 })] }));
@@ -801,7 +810,7 @@
                     if (inputs.length >= 4) {
                         children.push(new Paragraph({ children: [new TextRun({ text: inputs[0].value || '', bold: true }), new TextRun({ text: ` {${inputs[1].value || ''}}` })] }));
                         if (inputs[2].value) children.push(new Paragraph({ text: `${t['label-major']}: ${inputs[2].value}`, indent: { left: 200 } }));
-                        if (inputs[3].value) children.push(new Paragraph({ text: inputs[3].value, indent: { left: 200 }, spacing: { after: 100 } }));
+                        if (inputs[3].value) children.push(new Paragraph({ children: multilineRuns(inputs[3].value), indent: { left: 200 }, spacing: { after: 100 } }));
                     }
                 });
                 
@@ -819,7 +828,7 @@
                     if (inputs.length >= 4) {
                         children.push(new Paragraph({ children: [new TextRun({ text: inputs[0].value || '', bold: true }), new TextRun({ text: ` {${inputs[1].value || ''}}` })] }));
                         if (inputs[2].value) children.push(new Paragraph({ text: `${t['label-position']}: ${inputs[2].value}`, indent: { left: 200 } }));
-                        if (inputs[3].value) children.push(new Paragraph({ text: inputs[3].value, indent: { left: 200 }, spacing: { after: 100 } }));
+                        if (inputs[3].value) children.push(new Paragraph({ children: multilineRuns(inputs[3].value), indent: { left: 200 }, spacing: { after: 100 } }));
                     }
                 });
                 
@@ -830,7 +839,7 @@
                     if (inputs.length >= 4) {
                         children.push(new Paragraph({ children: [new TextRun({ text: inputs[0].value || '', bold: true }), new TextRun({ text: ` {${inputs[1].value || ''}}` })] }));
                         if (inputs[2].value) children.push(new Paragraph({ text: `${t['label-position']}: ${inputs[2].value}`, indent: { left: 200 } }));
-                        if (inputs[3].value) children.push(new Paragraph({ text: inputs[3].value, indent: { left: 200 }, spacing: { after: 100 } }));
+                        if (inputs[3].value) children.push(new Paragraph({ children: multilineRuns(inputs[3].value), indent: { left: 200 }, spacing: { after: 100 } }));
                     }
                 });
                 
@@ -841,7 +850,7 @@
                     if (inputs.length >= 4) {
                         children.push(new Paragraph({ children: [new TextRun({ text: inputs[0].value || '', bold: true }), new TextRun({ text: ` {${inputs[1].value || ''}}` })] }));
                         if (inputs[2].value) children.push(new Paragraph({ text: `${t['label-division']}: ${inputs[2].value}`, indent: { left: 200 } }));
-                        if (inputs[3].value) children.push(new Paragraph({ text: inputs[3].value, indent: { left: 200 }, spacing: { after: 100 } }));
+                        if (inputs[3].value) children.push(new Paragraph({ children: multilineRuns(inputs[3].value), indent: { left: 200 }, spacing: { after: 100 } }));
                     }
                 });
                 
