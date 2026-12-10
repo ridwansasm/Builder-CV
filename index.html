@@ -255,8 +255,19 @@
         .page { display: none; min-height: 100vh; padding: 100px 20px 80px; }
         .page.active { display: block; }
 
-        /* Jarak khusus halaman awal di Android, PC, dan desktop */
-        #page-1 .glass-card { margin: 56px 0 24px; }
+        /* Extra breathing room below the fixed header on the first page only */
+        #page-1 { padding-top: 155px; }
+
+        /* Keep the welcome panel visually separated from the fixed header */
+        #page-1 > .max-w-2xl { margin-top: 40px; }
+
+        @media (max-width: 768px) {
+            #page-1 { padding-top: 145px; }
+        }
+
+        @media (max-width: 480px) {
+            #page-1 { padding-top: 155px; }
+        }
         
         .preview-container {
             background: white;
